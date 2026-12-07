@@ -1,0 +1,92 @@
+name: Publish Docker image (GHCR)
+
+# 把镜像推到 GitHub 容器仓库（ghcr.io），无需额外 secret，用自带 GITHUB_TOKEN。
+# 默认只构 linux/amd64。
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - '*'
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ghcr-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Build & push (linux/amd64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Resolve image name and tags
+        run: |
+          RAW="$(cat VERSION 2>/dev/null || true)"
+          VERSION="${RAW:-$(git describe --tags --always 2>/dev/null || echo dev)}"
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          # ghcr.io 要求全小写，仓库名里的 furrylunaOSS 必须转成 furrylunauss
+          IMAGE="ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          {
+            echo "VERSION=${VERSION}"
+            echo "SHORT_SHA=${SHORT_SHA}"
+            echo "IMAGE=${IMAGE}"
+          } >> "$GITHUB_ENV"
+          echo "Publishing ${IMAGE}:${VERSION}"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@c99871dec2022cc055c062a10cc1a1310835ceb4 # v4.3.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels)
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=${{ env.VERSION }}
+            type=sha,prefix=sha-,format=short
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+
+      - name: Build & push
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: mode=max
+          sbom: true
+
+      - name: Summary
+        run: |
+          {
+            echo "### GHCR image"
+            echo '```'
+            echo "${IMAGE}:${VERSION}"
+            echo '```'
+            echo "拉取："
+            echo '```bash'
+            echo "docker pull ${IMAGE}:${VERSION}"
+            echo '```'
+            echo "首次推送后，若需要匿名拉取，请到 Package 设置把可见性改为 public："
+            echo "https://github.com/users/${GITHUB_REPOSITORY_OWNER}/packages/container/new-api/settings"
+          } >> "$GITHUB_STEP_SUMMARY"
