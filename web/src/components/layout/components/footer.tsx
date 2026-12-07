@@ -150,6 +150,28 @@ function ProjectAttribution(props: { currentYear: number; inline?: boolean }) {
   )
 }
 
+// Discloses where this deployment's CDN and network backbone compute come
+// from. Kept on its own centered line so it never competes with the copyright
+// row for horizontal space. The line links to the operator's site.
+function InfrastructureAttribution() {
+  const { t } = useTranslation()
+  return (
+    <div className='text-muted-foreground/40 mt-3 text-center text-[11px] leading-relaxed'>
+      <a
+        href='https://furryluna.com'
+        target='_blank'
+        rel='noopener noreferrer'
+        className='hover:text-foreground transition-colors duration-200'
+      >
+        {t('footer.infrastructureProvider', {
+          defaultValue:
+            'CDN 与网络基座算力由 兽浮云（Furryluna Technologies LLC）提供',
+        })}
+      </a>
+    </div>
+  )
+}
+
 export function Footer(props: FooterProps) {
   const { t } = useTranslation()
   const {
@@ -243,6 +265,7 @@ export function Footer(props: FooterProps) {
               <ProjectAttribution currentYear={currentYear} inline />
             </div>
           </div>
+          <InfrastructureAttribution />
         </div>
       </footer>
     )
@@ -308,6 +331,7 @@ export function Footer(props: FooterProps) {
           </div>
           <ProjectAttribution currentYear={currentYear} />
         </div>
+        <InfrastructureAttribution />
       </div>
     </footer>
   )
