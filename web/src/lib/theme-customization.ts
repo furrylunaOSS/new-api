@@ -26,8 +26,13 @@ For commercial licensing, please contact support@quantumnous.com
 export const THEME_PRESETS = [
   {
     value: 'default',
-    name: 'Default',
-    swatches: ['oklch(0.72 0.18 250)', 'oklch(0.7 0.12 280)'],
+    name: 'Zmeowo Velvet',
+    swatches: ['oklch(0.792 0.096 76)', 'oklch(0.672 0.152 10)'],
+  },
+  {
+    value: 'zmeowo-obsidian',
+    name: 'Zmeowo Obsidian',
+    swatches: ['oklch(0.68 0.19 36)', 'oklch(0.79 0.16 164)'],
   },
   {
     // Inspired by Anthropic's official brand language: warm cream canvas

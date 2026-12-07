@@ -159,8 +159,8 @@ export function Footer(props: FooterProps) {
     demoSiteEnabled,
   } = useSystemConfig()
 
-  const displayLogo = systemLogo || props.logo || '/logo.png'
-  const displayName = systemName || props.name || 'New API'
+  const displayLogo = systemLogo || props.logo || '/logo.svg'
+  const displayName = systemName || props.name || '咱喵'
   const isDemoSiteMode = Boolean(demoSiteEnabled)
   const currentYear = new Date().getFullYear()
 
@@ -257,17 +257,21 @@ export function Footer(props: FooterProps) {
           {/* Brand column */}
           <div className='shrink-0'>
             <Link to='/' className='group flex items-center gap-2.5'>
-              <img
-                src={displayLogo}
-                alt={displayName}
-                className='size-7 rounded-lg object-contain'
-              />
-              <span className='text-sm font-semibold tracking-tight'>
+              <div className='border-primary/25 bg-primary/10 flex size-7 items-center justify-center overflow-hidden rounded-lg border'>
+                <img
+                  src={displayLogo}
+                  alt={displayName}
+                  className='size-full object-contain'
+                />
+              </div>
+              <span className='font-editorial text-base font-semibold tracking-wide'>
                 {displayName}
               </span>
             </Link>
-            <p className='text-muted-foreground/60 mt-3 max-w-[200px] text-xs leading-relaxed'>
-              {t('Powerful API Management Platform')}
+            <p className='text-muted-foreground/70 mt-3 max-w-[240px] text-xs leading-relaxed'>
+              {t(
+                'Zero-retention streaming gateway for interactive fiction and roleplay clients.'
+              )}
             </p>
           </div>
 

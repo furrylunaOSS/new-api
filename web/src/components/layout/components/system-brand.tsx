@@ -27,6 +27,7 @@ import {
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { cn } from '@/lib/utils'
+import { useDiscreetModeStore } from '@/stores/discreet-mode-store'
 
 type SystemBrandProps = {
   defaultName?: string
@@ -49,9 +50,11 @@ export function SystemBrand(props: SystemBrandProps) {
   const { t } = useTranslation()
   const { status } = useStatus()
   const { logo } = useSystemConfig()
+  const discreetEnabled = useDiscreetModeStore((state) => state.enabled)
 
   const variant = props.variant ?? 'sidebar'
-  const name = status?.system_name || props.defaultName || 'New API'
+  const rawName = status?.system_name || props.defaultName || '咱喵'
+  const name = discreetEnabled ? 'ZMEOWO' : rawName
   const version =
     status?.version || props.defaultVersion || t('Unknown version')
 
@@ -61,18 +64,20 @@ export function SystemBrand(props: SystemBrandProps) {
         to='/'
         aria-label={t('Go to home')}
         className={cn(
-          'text-foreground inline-flex h-7 min-w-0 items-center gap-1.5 rounded-md px-1.5 text-sm font-medium transition-colors outline-none select-none',
+          'text-foreground inline-flex h-7 min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium transition-colors outline-none select-none',
           'hover:bg-accent focus-visible:ring-ring/40 focus-visible:ring-2'
         )}
       >
-        <div className='flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-md'>
+        <div className='border-primary/25 bg-primary/10 flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-md border'>
           <img
             src={logo}
             alt={t('Logo')}
             className='size-full rounded-md object-cover'
           />
         </div>
-        <span className='max-w-[12rem] truncate'>{name}</span>
+        <span className='font-editorial max-w-[12rem] truncate tracking-wide'>
+          {name}
+        </span>
       </Link>
     )
   }
@@ -85,7 +90,7 @@ export function SystemBrand(props: SystemBrandProps) {
           className='hover:text-sidebar-foreground active:text-sidebar-foreground cursor-default hover:bg-transparent active:bg-transparent'
           render={<div />}
         >
-          <div className='flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg'>
+          <div className='border-primary/25 bg-primary/10 flex aspect-square size-8 items-center justify-center overflow-hidden rounded-lg border'>
             <img
               src={logo}
               alt={t('Logo')}
@@ -93,8 +98,12 @@ export function SystemBrand(props: SystemBrandProps) {
             />
           </div>
           <div className='grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'>
-            <span className='truncate font-semibold'>{name}</span>
-            <span className='truncate text-xs'>{version}</span>
+            <span className='font-editorial truncate font-semibold tracking-wide'>
+              {name}
+            </span>
+            <span className='text-muted-foreground truncate font-mono text-xs'>
+              {version}
+            </span>
           </div>
         </SidebarMenuButton>
       </SidebarMenuItem>

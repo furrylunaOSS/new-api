@@ -270,11 +270,11 @@ export const ModelCard = memo(function ModelCard(props: ModelCardProps) {
   }
 
   return (
-    <Card className='hover:ring-foreground/20 h-full min-w-0 gap-3 transition-colors'>
+    <Card className='border-border/80 bg-card/90 hover:border-primary/45 hover:ring-primary/15 h-full min-w-0 gap-3 transition-colors'>
       <CardHeader className='flex flex-row items-start gap-3'>
         <div
           aria-hidden
-          className='bg-muted/50 flex size-10 shrink-0 items-center justify-center rounded-lg'
+          className='border-primary/20 bg-primary/8 flex size-10 shrink-0 items-center justify-center rounded-lg border'
         >
           {modelIcon || (
             <span className='text-muted-foreground text-sm font-bold'>

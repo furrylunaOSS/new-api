@@ -17,11 +17,10 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import {
-  BarChartIcon,
-  CodeSquareIcon,
-  GraduationCapIcon,
-  MessageSquarePlusIcon,
-  NotepadTextIcon,
+  BookOpenIcon,
+  FeatherIcon,
+  LayersIcon,
+  SparklesIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -32,26 +31,39 @@ type PlaygroundEmptyStateProps = {
 }
 
 const starterPrompts = [
-  { icon: BarChartIcon, text: 'Analyze data' },
-  { icon: NotepadTextIcon, text: 'Summarize text' },
-  { icon: CodeSquareIcon, text: 'Code' },
-  { icon: GraduationCapIcon, text: 'Get advice' },
+  {
+    icon: FeatherIcon,
+    text: 'Write a restrained rainy-night reunion dialogue between two estranged partners, focusing on micro-expressions and unspoken subtext.',
+  },
+  {
+    icon: BookOpenIcon,
+    text: 'Continue an interactive fiction chapter in third-person literary prose, keeping dialogue sharp and pacing deliberate.',
+  },
+  {
+    icon: LayersIcon,
+    text: 'Draft a structured character sheet and worldbook entry with personality anchors, speech habits, and opening hooks.',
+  },
+  {
+    icon: SparklesIcon,
+    text: 'Compare two distinct prose tones for the same dramatic turning point: understated tension vs. direct confrontation.',
+  },
 ]
 
-export function PlaygroundEmptyState({
-  onSelectPrompt,
-}: PlaygroundEmptyStateProps) {
+export function PlaygroundEmptyState(props: PlaygroundEmptyStateProps) {
   const { t } = useTranslation()
 
   return (
     <div className='flex min-h-[min(520px,calc(100svh-18rem))] items-center justify-center px-1 py-8 md:py-12'>
       <div className='grid w-full max-w-2xl gap-5 text-center'>
-        <div className='bg-muted/50 text-muted-foreground mx-auto flex size-11 items-center justify-center rounded-xl border'>
-          <MessageSquarePlusIcon className='size-5' aria-hidden='true' />
+        <div className='border-primary/25 bg-primary/8 text-primary mx-auto flex size-11 items-center justify-center rounded-xl border'>
+          <FeatherIcon className='size-5' aria-hidden='true' />
         </div>
 
         <div className='grid gap-2'>
-          <h2 className='text-xl font-semibold tracking-tight text-balance md:text-2xl'>
+          <span className='text-primary font-mono text-[11px] font-medium tracking-[0.16em] uppercase'>
+            ZMEOWO // SCRIPT STAGE
+          </span>
+          <h2 className='font-editorial text-xl font-semibold tracking-tight text-balance md:text-2xl'>
             {t('Start a playground chat')}
           </h2>
           <p className='text-muted-foreground mx-auto max-w-lg text-sm leading-6 text-balance'>
@@ -61,19 +73,20 @@ export function PlaygroundEmptyState({
           </p>
         </div>
 
-        <div className='grid gap-2 sm:grid-cols-2'>
-          {starterPrompts.map(({ icon: Icon, text }) => {
-            const prompt = t(text)
+        <div className='grid gap-2.5 sm:grid-cols-2'>
+          {starterPrompts.map((item) => {
+            const Icon = item.icon
+            const prompt = t(item.text)
 
             return (
               <Button
-                className='h-auto min-h-11 justify-start gap-2 px-3 py-2.5 text-left whitespace-normal'
-                key={text}
-                onClick={() => onSelectPrompt(prompt)}
+                className='border-border/70 bg-card/75 hover:border-primary/45 hover:bg-primary/8 h-auto min-h-12 justify-start gap-2.5 px-3.5 py-3 text-left text-xs leading-relaxed whitespace-normal'
+                key={item.text}
+                onClick={() => props.onSelectPrompt(prompt)}
                 variant='outline'
               >
-                <Icon className='text-muted-foreground size-4' />
-                <span>{prompt}</span>
+                <Icon className='text-primary mt-0.5 size-4 shrink-0' />
+                <span className='line-clamp-2'>{prompt}</span>
               </Button>
             )
           })}
