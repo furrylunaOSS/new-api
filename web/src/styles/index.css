@@ -745,3 +745,69 @@ For commercial licensing, please contact support@quantumnous.com
     display: none;
   }
 }
+
+/* ── ZMEOWO Editorial & Literary Surface Utilities ── */
+.font-editorial {
+  font-family: var(--font-serif);
+  letter-spacing: 0.01em;
+}
+
+.zmeowo-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--primary) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+}
+
+.zmeowo-aurora-backdrop {
+  background:
+    radial-gradient(
+      ellipse 62% 52% at 82% 14%,
+      color-mix(in oklch, var(--chart-2) 16%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 52% 46% at 14% 82%,
+      color-mix(in oklch, var(--primary) 14%, transparent) 0%,
+      transparent 66%
+    );
+}
+
+.zmeowo-ticket-cut {
+  position: relative;
+  border-top: 1px dashed var(--border);
+}
+
+.zmeowo-ticket-cut::before,
+.zmeowo-ticket-cut::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.zmeowo-ticket-cut::before {
+  left: -22px;
+}
+
+.zmeowo-ticket-cut::after {
+  right: -22px;
+}
+
+/* Discreet Mode (隐蔽模式): blurs literary manuscripts & live conversation streams */
+body[data-zmeowo-discreet='true'] .zmeowo-sensitive,
+body[data-zmeowo-discreet='true'] [data-slot='conversation'] {
+  filter: blur(8px);
+  transition: filter 220ms ease;
+}
+
+body[data-zmeowo-discreet='true'] .zmeowo-sensitive:focus-within,
+body[data-zmeowo-discreet='true'] [data-slot='conversation']:focus-within {
+  filter: blur(0);
+}

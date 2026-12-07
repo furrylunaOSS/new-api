@@ -17,45 +17,160 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { ShieldCheck, Sparkles, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { DiscreetModeToggle } from '@/components/discreet-mode-toggle'
+import { ThemeSwitch } from '@/components/theme-switch'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useSystemConfig } from '@/hooks/use-system-config'
+import { useDiscreetModeStore } from '@/stores/discreet-mode-store'
 
 type AuthLayoutProps = {
   children: React.ReactNode
 }
 
-export function AuthLayout({ children }: AuthLayoutProps) {
+export function AuthLayout(props: AuthLayoutProps) {
   const { t } = useTranslation()
   const { systemName, logo, loading } = useSystemConfig()
+  const discreetEnabled = useDiscreetModeStore((state) => state.enabled)
+  const displayTitle = discreetEnabled ? 'ZMEOWO' : systemName
 
   return (
-    <div className='relative grid h-svh max-w-none'>
-      <Link
-        to='/'
-        className='absolute top-4 left-4 z-10 flex items-center gap-2 transition-opacity hover:opacity-80 sm:top-8 sm:left-8'
-      >
-        <div className='relative h-8 w-8'>
+    <div className='bg-background relative grid min-h-svh max-w-none lg:grid-cols-[1.06fr_minmax(460px,0.94fr)]'>
+      {/* Left Editorial Salon Panel (Desktop) */}
+      <aside className='zmeowo-aurora-backdrop border-border/60 bg-card/45 relative hidden flex-col justify-between overflow-hidden border-r p-10 lg:flex xl:p-14'>
+        <div
+          aria-hidden='true'
+          className='zmeowo-dot-grid pointer-events-none absolute inset-0 opacity-65'
+        />
+        {/* Subtle Decorative Astrolabe Rings */}
+        <svg
+          aria-hidden='true'
+          viewBox='0 0 320 320'
+          fill='none'
+          className='text-primary/15 pointer-events-none absolute -right-20 -bottom-20 size-[380px]'
+        >
+          <circle
+            cx='160'
+            cy='160'
+            r='148'
+            stroke='currentColor'
+            strokeWidth='1'
+          />
+          <circle
+            cx='160'
+            cy='160'
+            r='112'
+            stroke='currentColor'
+            strokeWidth='1'
+            strokeDasharray='4 7'
+          />
+          <circle
+            cx='160'
+            cy='160'
+            r='72'
+            stroke='currentColor'
+            strokeWidth='1'
+          />
+        </svg>
+
+        <Link
+          to='/'
+          className='relative z-10 inline-flex items-center gap-3 self-start transition-opacity hover:opacity-85'
+        >
+          <div className='border-primary/30 bg-primary/10 relative flex size-9 items-center justify-center overflow-hidden rounded-lg border'>
+            {loading ? (
+              <Skeleton className='absolute inset-0 rounded-lg' />
+            ) : (
+              <img
+                src={logo}
+                alt={t('Logo')}
+                className='size-full object-cover'
+              />
+            )}
+          </div>
           {loading ? (
-            <Skeleton className='absolute inset-0 rounded-full' />
+            <Skeleton className='h-6 w-24' />
           ) : (
-            <img
-              src={logo}
-              alt={t('Logo')}
-              className='h-8 w-8 rounded-full object-cover'
-            />
+            <span className='font-editorial text-xl font-semibold tracking-wide'>
+              {displayTitle}
+            </span>
           )}
+        </Link>
+
+        <div className='relative z-10 my-auto max-w-md space-y-6 py-12'>
+          <span className='text-primary font-mono text-xs tracking-[0.16em] uppercase'>
+            ZMEOWO // INTERACTIVE FICTION GATEWAY
+          </span>
+          <blockquote className='font-editorial text-foreground text-2xl leading-[1.45] font-semibold xl:text-[28px]'>
+            {t('Steady, Low-Latency, Expressive —')}{' '}
+            {t('Keep Every Scene Unbroken and In Character.')}
+          </blockquote>
+          <p className='text-muted-foreground text-sm leading-relaxed'>
+            {t(
+              'Zero-retention streaming gateway for interactive fiction and roleplay clients.'
+            )}
+          </p>
+
+          <div className='border-border/70 grid gap-3 border-t pt-6 text-xs'>
+            <div className='text-muted-foreground flex items-center gap-2.5'>
+              <Zap className='text-primary size-4 shrink-0' />
+              <span>{t('Native Prompt Cache Passthrough')}</span>
+            </div>
+            <div className='text-muted-foreground flex items-center gap-2.5'>
+              <ShieldCheck className='text-success size-4 shrink-0' />
+              <span>{t('Zero-Retention Privacy')}</span>
+            </div>
+            <div className='text-muted-foreground flex items-center gap-2.5'>
+              <Sparkles className='text-chart-2 size-4 shrink-0' />
+              <span>{t('Universal Client Compatibility')}</span>
+            </div>
+          </div>
         </div>
-        {loading ? (
-          <Skeleton className='h-6 w-24' />
-        ) : (
-          <h1 className='text-xl font-medium'>{systemName}</h1>
-        )}
-      </Link>
-      <div className='container flex items-center pt-16 sm:pt-0'>
-        <div className='mx-auto flex w-full flex-col justify-center space-y-2 px-4 py-8 sm:w-[480px] sm:p-8'>
-          {children}
+
+        <div className='text-muted-foreground/70 relative z-10 font-mono text-xs'>
+          OpenAI · Anthropic · Gemini Compatible Relay
+        </div>
+      </aside>
+
+      {/* Right Authentication Form Stage */}
+      <div className='relative flex min-h-svh flex-col'>
+        <div className='flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7'>
+          <Link
+            to='/'
+            className='flex items-center gap-2.5 transition-opacity hover:opacity-80 lg:invisible'
+          >
+            <div className='border-primary/30 bg-primary/10 relative size-8 overflow-hidden rounded-lg border'>
+              {loading ? (
+                <Skeleton className='absolute inset-0 rounded-lg' />
+              ) : (
+                <img
+                  src={logo}
+                  alt={t('Logo')}
+                  className='size-8 object-cover'
+                />
+              )}
+            </div>
+            {loading ? (
+              <Skeleton className='h-6 w-24' />
+            ) : (
+              <h1 className='font-editorial text-lg font-semibold tracking-wide'>
+                {displayTitle}
+              </h1>
+            )}
+          </Link>
+
+          <div className='flex items-center gap-1.5'>
+            <DiscreetModeToggle />
+            <ThemeSwitch />
+          </div>
+        </div>
+
+        <div className='flex flex-1 items-center justify-center px-4 py-8 sm:px-8'>
+          <div className='mx-auto flex w-full flex-col justify-center space-y-2 sm:w-[440px]'>
+            {props.children}
+          </div>
         </div>
       </div>
     </div>

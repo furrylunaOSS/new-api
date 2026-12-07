@@ -98,14 +98,27 @@ export function Stats(_props: StatsProps) {
   const { t } = useTranslation()
 
   const stats: StatItem[] = [
-    { end: 50, suffix: '+', label: t('upstream services integrated') },
+    {
+      end: 0.78,
+      suffix: 's',
+      decimals: 2,
+      label: t('Average peak-hour first-token latency'),
+    },
+    {
+      end: 82,
+      suffix: '%',
+      label: t('Prompt cache cost savings on long context'),
+    },
     { end: 100, suffix: '+', label: t('model billing support') },
-    { end: 50, suffix: '+', label: t('compatible API routes') },
-    { end: 10, suffix: '+', label: t('scheduling controls') },
+    {
+      end: 0,
+      suffix: '',
+      label: t('Conversation text retained on gateway'),
+    },
   ]
 
   return (
-    <div className='border-border/40 bg-muted/10 relative z-10 border-y'>
+    <div className='border-border/50 bg-card/45 relative z-10 border-y backdrop-blur-xs'>
       <div className='mx-auto max-w-6xl px-6 py-10 md:py-12'>
         <div className='grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12'>
           {stats.map((s) => (
@@ -113,10 +126,10 @@ export function Stats(_props: StatsProps) {
               key={s.label}
               className='flex flex-col items-center text-center'
             >
-              <span className='text-2xl font-bold tracking-tight md:text-3xl'>
+              <span className='font-editorial text-primary text-2xl font-semibold tracking-tight md:text-3xl'>
                 <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
               </span>
-              <span className='text-muted-foreground mt-1.5 text-xs'>
+              <span className='text-muted-foreground mt-2 text-xs'>
                 {s.label}
               </span>
             </div>

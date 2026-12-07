@@ -553,16 +553,21 @@ export function SubscriptionPlansCard({
                 <Card
                   key={plan.id}
                   data-card-hover='false'
-                  className={cn(isPopular && 'border-primary/70 shadow-sm')}
+                  className={cn(
+                    'relative overflow-hidden transition-colors',
+                    isPopular
+                      ? 'border-primary/65 bg-primary/[0.035] shadow-md'
+                      : 'hover:border-primary/35'
+                  )}
                 >
-                  <CardContent className='flex h-full flex-col p-3.5 sm:p-4'>
+                  <CardContent className='flex h-full flex-col p-4 sm:p-5'>
                     <div className='mb-2 flex items-start justify-between gap-3'>
                       <div className='min-w-0'>
-                        <h4 className='truncate font-semibold'>
+                        <h4 className='font-editorial truncate text-base font-semibold'>
                           {plan.title || t('Subscription Plans')}
                         </h4>
                         {plan.subtitle && (
-                          <p className='text-muted-foreground truncate text-xs'>
+                          <p className='text-muted-foreground mt-0.5 truncate text-xs'>
                             {plan.subtitle}
                           </p>
                         )}
@@ -580,24 +585,27 @@ export function SubscriptionPlansCard({
                     </div>
 
                     <div className='py-2'>
-                      <span className='text-primary text-2xl font-bold'>
+                      <span className='font-editorial text-primary text-3xl font-semibold tabular-nums'>
                         ${price}
                       </span>
                     </div>
 
-                    <div className='flex-1 space-y-1.5 pb-3'>
+                    <div
+                      aria-hidden='true'
+                      className='zmeowo-ticket-cut my-3'
+                    />
+
+                    <div className='flex-1 space-y-2 pb-3'>
                       {benefits.map((label) => (
                         <div
                           key={label}
                           className='text-muted-foreground flex items-center gap-2 text-xs'
                         >
-                          <Check className='text-primary h-3 w-3 shrink-0' />
+                          <Check className='text-primary h-3.5 w-3.5 shrink-0' />
                           <span>{label}</span>
                         </div>
                       ))}
                     </div>
-
-                    <Separator className='mb-3' />
 
                     {reached ? (
                       <Tooltip>
@@ -612,7 +620,7 @@ export function SubscriptionPlansCard({
                       </Tooltip>
                     ) : (
                       <Button
-                        variant='outline'
+                        variant={isPopular ? 'default' : 'outline'}
                         className='w-full'
                         onClick={() => {
                           setSelectedPlan(p)
@@ -622,6 +630,11 @@ export function SubscriptionPlansCard({
                         {t('Subscribe Now')}
                       </Button>
                     )}
+
+                    <div className='text-muted-foreground/65 mt-3 flex items-center justify-between font-mono text-[10px] tracking-wider uppercase'>
+                      <span>PLAN // #{plan.id}</span>
+                      <span>ZMEOWO PASS</span>
+                    </div>
                   </CardContent>
                 </Card>
               )
