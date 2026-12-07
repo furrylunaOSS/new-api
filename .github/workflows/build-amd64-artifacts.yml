@@ -1,0 +1,100 @@
+name: Build amd64 artifacts
+
+# 只产出 x86_64（linux/amd64）的可下载产物：静态二进制 + docker 镜像离线包
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    paths:
+      - '.github/workflows/build-amd64-artifacts.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artifacts-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build linux/amd64 binary and image
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GOWORK: 'off'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: version
+        run: |
+          RAW="$(cat VERSION 2>/dev/null || true)"
+          VERSION="${RAW:-$(git describe --tags --always 2>/dev/null || echo dev)}"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "Building version: ${VERSION}"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.4'
+
+      - name: Build frontend
+        working-directory: web
+        env:
+          CI: ''
+        run: |
+          bun install --frozen-lockfile
+          DISABLE_ESLINT_PLUGIN='true' VITE_REACT_APP_VERSION="$VERSION" bun run build
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: |
+            go.sum
+            relaykit/go.sum
+            tokenkit/go.sum
+            pluginkit/go.sum
+
+      - name: Build backend (linux/amd64)
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+          GOEXPERIMENT: greenteagc
+        run: |
+          go mod download
+          PGO="$(go list -m -f '{{.Dir}}' github.com/MoeForge/moejs)/default.pgo"
+          go build -pgo="$PGO" -ldflags "-s -w -X 'github.com/QuantumNous/new-api/common.Version=$VERSION'" -o "new-api-${VERSION}-linux-amd64"
+          chmod +x "new-api-${VERSION}-linux-amd64"
+          sha256sum "new-api-${VERSION}-linux-amd64" > "new-api-${VERSION}-linux-amd64.sha256"
+          ls -lh new-api-${VERSION}-linux-amd64
+
+      - name: Build docker image (linux/amd64)
+        run: |
+          docker build --platform linux/amd64 -t "new-api:${VERSION}" .
+          docker save "new-api:${VERSION}" | gzip -9 > "new-api-docker-${VERSION}-linux-amd64.tar.gz"
+          ls -lh "new-api-docker-${VERSION}-linux-amd64.tar.gz"
+
+      - name: Upload binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-api-${{ steps.version.outputs.version }}-linux-amd64
+          path: |
+            new-api-${{ steps.version.outputs.version }}-linux-amd64
+            new-api-${{ steps.version.outputs.version }}-linux-amd64.sha256
+          if-no-files-found: error
+
+      - name: Upload docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-api-docker-${{ steps.version.outputs.version }}-linux-amd64
+          path: new-api-docker-${{ steps.version.outputs.version }}-linux-amd64.tar.gz
+          if-no-files-found: error
