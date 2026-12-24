@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Snowflake } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { AnimateInView } from '@/components/animate-in-view'
@@ -41,13 +41,21 @@ export function CTA(props: CTAProps) {
         className='mx-auto max-w-2xl text-center'
         animation='scale-in'
       >
-        <p className='text-primary mb-3 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
-          ZMEOWO // MULTI-MODEL GATEWAY
+        <p className='text-primary mb-3 inline-flex items-center justify-center gap-2 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
+          <Snowflake
+            className='christmas-ornament size-3.5'
+            aria-hidden='true'
+          />
+          <span>ZMEOWO // YULETIDE HEARTH GATEWAY</span>
+          <Snowflake
+            className='christmas-ornament size-3.5'
+            aria-hidden='true'
+          />
         </p>
         <h2 className='font-editorial text-2xl leading-snug font-semibold tracking-tight md:text-4xl'>
           {t('Ready to begin')}
           <br />
-          <span className='from-primary via-primary to-chart-2 bg-linear-to-r bg-clip-text text-transparent'>
+          <span className='from-primary via-chart-3 to-chart-2 bg-linear-to-r bg-clip-text text-transparent'>
             {t('the next chapter?')}
           </span>
         </h2>

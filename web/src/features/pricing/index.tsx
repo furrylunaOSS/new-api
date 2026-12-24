@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { Snowflake } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -172,8 +173,12 @@ export function Pricing() {
         />
         <PageTransition className='relative mx-auto w-full max-w-[1800px] px-3 pt-16 pb-8 sm:px-6 sm:pt-20 sm:pb-10 xl:px-8'>
           <header className='mx-auto mb-5 max-w-3xl pt-5 text-center sm:mb-10 sm:pt-10'>
-            <p className='text-primary mb-2.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
-              MODEL REPERTOIRE // PRICING
+            <p className='text-primary mb-2.5 inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
+              <Snowflake
+                className='christmas-ornament size-3.5'
+                aria-hidden='true'
+              />
+              <span>YULETIDE REPERTOIRE // PRICING</span>
             </p>
             <h1 className='font-editorial text-[clamp(2rem,5vw,3.25rem)] leading-[1.18] font-semibold tracking-tight'>
               {t('Model Square')}

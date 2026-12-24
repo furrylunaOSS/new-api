@@ -18,7 +18,7 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { CherryStudio } from '@lobehub/icons'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, BookOpen, Feather, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpen, Feather, Snowflake, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -91,14 +91,20 @@ export function Hero(props: HeroProps) {
         {/* Left Column: Editorial Manifesto & Client Ecosystem */}
         <div className='flex flex-col items-start text-left lg:col-span-6'>
           <div
-            className='landing-animate-fade-up border-primary/30 bg-primary/8 text-primary mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0'
+            className='landing-animate-fade-up border-primary/35 bg-primary/10 text-primary mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0'
             style={{ animationDelay: '0ms' }}
           >
+            <Snowflake
+              className='christmas-ornament text-primary size-3.5 shrink-0'
+              aria-hidden='true'
+            />
             <span className='relative flex size-1.5'>
               <span className='bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
               <span className='bg-success relative inline-flex size-1.5 rounded-full' />
             </span>
-            <span>{t('Interactive Fiction & Multi-Model Gateway')}</span>
+            <span>
+              {t('Yuletide Edition · Interactive Fiction & Multi-Model Gateway')}
+            </span>
           </div>
 
           <h1
@@ -107,7 +113,7 @@ export function Hero(props: HeroProps) {
           >
             {t('Steady, Low-Latency, Expressive —')}
             <br />
-            <span className='from-primary via-primary to-chart-2 bg-linear-to-r bg-clip-text text-transparent'>
+            <span className='from-primary via-chart-3 to-chart-2 bg-linear-to-r bg-clip-text text-transparent'>
               {t('Keep Every Scene Unbroken and In Character.')}
             </span>
           </h1>

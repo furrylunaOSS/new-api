@@ -28,10 +28,12 @@ import {
   Copy,
   CreditCard,
   FileText,
+  Gift,
   KeyRound,
   ListChecks,
   RadioTower,
   ShieldCheck,
+  Snowflake,
   TerminalSquare,
   Timer,
   type LucideIcon,
@@ -647,6 +649,43 @@ export function OverviewDashboard() {
       </SectionPageLayout.Actions>
       <SectionPageLayout.Content>
         <div className='flex flex-col gap-4'>
+          <div className='christmas-ornament border-primary/25 bg-card/85 relative overflow-hidden rounded-2xl border px-4 py-3 shadow-xs sm:px-5'>
+            <div
+              aria-hidden='true'
+              className='christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-75'
+            />
+            <div className='flex flex-wrap items-center justify-between gap-3'>
+              <div className='flex min-w-0 items-center gap-3'>
+                <IconBadge icon={Gift} tone='warning' size='md' />
+                <div className='min-w-0'>
+                  <div className='flex flex-wrap items-center gap-2'>
+                    <span className='font-editorial text-foreground text-sm font-semibold'>
+                      {t('Yuletide Hearth Edition')}
+                    </span>
+                    <span className='border-success/35 bg-success/12 text-success inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium'>
+                      <Snowflake className='size-2.5' aria-hidden='true' />
+                      <span>WINTER 2026</span>
+                    </span>
+                  </div>
+                  <p className='text-muted-foreground mt-0.5 text-xs leading-relaxed'>
+                    {t(
+                      'May every streamed chapter glow with hearthfire, low latency, and prompt-cache savings this holiday season.'
+                    )}
+                  </p>
+                </div>
+              </div>
+              <Button
+                variant='outline'
+                size='sm'
+                className='border-primary/30 hover:border-primary/50 hover:bg-primary/8 h-8 text-xs'
+                render={<Link to='/playground' />}
+              >
+                {t('Online Playground')}
+                <ArrowRight className='ml-1 size-3.5' aria-hidden='true' />
+              </Button>
+            </div>
+          </div>
+
           <div id={setupGuideId} hidden={!setupGuideExpanded}>
             {setupGuideExpanded && (
               <CardStaggerContainer className='grid items-stretch gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]'>

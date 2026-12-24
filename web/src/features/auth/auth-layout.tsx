@@ -17,9 +17,11 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
-import { ShieldCheck, Sparkles, Zap } from 'lucide-react'
+import { ShieldCheck, Snowflake, Sparkles, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { ChristmasGarland } from '@/components/christmas-garland'
+import { ChristmasSnowToggle } from '@/components/christmas-snow-toggle'
 import { DiscreetModeToggle } from '@/components/discreet-mode-toggle'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -40,16 +42,17 @@ export function AuthLayout(props: AuthLayoutProps) {
     <div className='bg-background relative grid min-h-svh max-w-none lg:grid-cols-[1.06fr_minmax(460px,0.94fr)]'>
       {/* Left Editorial Salon Panel (Desktop) */}
       <aside className='zmeowo-aurora-backdrop border-border/60 bg-card/45 relative hidden flex-col justify-between overflow-hidden border-r p-10 lg:flex xl:p-14'>
+        <ChristmasGarland className='absolute inset-x-0 top-0 opacity-85' />
         <div
           aria-hidden='true'
           className='zmeowo-dot-grid pointer-events-none absolute inset-0 opacity-65'
         />
-        {/* Subtle Decorative Astrolabe Rings */}
+        {/* Decorative Yuletide North Star & Celestial Rings */}
         <svg
           aria-hidden='true'
           viewBox='0 0 320 320'
           fill='none'
-          className='text-primary/15 pointer-events-none absolute -right-20 -bottom-20 size-[380px]'
+          className='text-primary/18 pointer-events-none absolute -right-20 -bottom-20 size-[380px]'
         >
           <circle
             cx='160'
@@ -70,6 +73,11 @@ export function AuthLayout(props: AuthLayoutProps) {
             cx='160'
             cy='160'
             r='72'
+            stroke='currentColor'
+            strokeWidth='1'
+          />
+          <path
+            d='M160 44L172 148L276 160L172 172L160 276L148 172L44 160L148 148Z'
             stroke='currentColor'
             strokeWidth='1'
           />
@@ -100,8 +108,12 @@ export function AuthLayout(props: AuthLayoutProps) {
         </Link>
 
         <div className='relative z-10 my-auto max-w-md space-y-6 py-12'>
-          <span className='text-primary font-mono text-xs tracking-[0.16em] uppercase'>
-            ZMEOWO // INTERACTIVE FICTION GATEWAY
+          <span className='text-primary inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.16em] uppercase'>
+            <Snowflake
+              className='christmas-ornament size-3.5'
+              aria-hidden='true'
+            />
+            <span>ZMEOWO // YULETIDE HEARTH SALON</span>
           </span>
           <blockquote className='font-editorial text-foreground text-2xl leading-[1.45] font-semibold xl:text-[28px]'>
             {t('Steady, Low-Latency, Expressive —')}{' '}
@@ -136,6 +148,10 @@ export function AuthLayout(props: AuthLayoutProps) {
 
       {/* Right Authentication Form Stage */}
       <div className='relative flex min-h-svh flex-col'>
+        <ChristmasGarland
+          compact
+          className='absolute inset-x-0 top-0 opacity-80 lg:hidden'
+        />
         <div className='flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7'>
           <Link
             to='/'
@@ -162,6 +178,7 @@ export function AuthLayout(props: AuthLayoutProps) {
           </Link>
 
           <div className='flex items-center gap-1.5'>
+            <ChristmasSnowToggle />
             <DiscreetModeToggle />
             <ThemeSwitch />
           </div>
