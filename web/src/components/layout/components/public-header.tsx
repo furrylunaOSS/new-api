@@ -20,6 +20,8 @@ import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ChristmasGarland } from '@/components/christmas-garland'
+import { ChristmasSnowToggle } from '@/components/christmas-snow-toggle'
 import { Dialog } from '@/components/dialog'
 import { DiscreetModeToggle } from '@/components/discreet-mode-toggle'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -213,12 +215,19 @@ export function PublicHeader(props: PublicHeaderProps) {
         >
           <nav
             className={cn(
-              'flex items-center justify-between gap-2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+              'relative flex items-center justify-between gap-2 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
               scrolled
-                ? 'bg-background/80 ring-primary/20 h-12 rounded-2xl pr-2 pl-4 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.22)] ring-1 backdrop-blur-2xl dark:shadow-[0_18px_44px_-14px_rgba(0,0,0,0.72)]'
+                ? 'bg-background/82 ring-primary/25 h-12 rounded-2xl pr-2 pl-4 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.22)] ring-1 backdrop-blur-2xl dark:shadow-[0_18px_44px_-14px_rgba(0,0,0,0.72)]'
                 : 'border-border/45 h-16 border-b px-2'
             )}
           >
+            <ChristmasGarland
+              compact={scrolled}
+              className={cn(
+                'absolute top-full',
+                scrolled ? 'inset-x-5 opacity-75' : 'inset-x-0 opacity-90'
+              )}
+            />
             {/* Logo */}
             <div className='@container/system-brand flex min-w-0 flex-1 items-center gap-1 lg:min-w-36'>
               <Link
@@ -293,6 +302,7 @@ export function PublicHeader(props: PublicHeaderProps) {
               )}
 
               {showLanguageSwitcher && <LanguageSwitcher />}
+              <ChristmasSnowToggle />
               <DiscreetModeToggle />
               {showThemeSwitch && <ThemeSwitch />}
               {showNotifications && (
@@ -318,6 +328,7 @@ export function PublicHeader(props: PublicHeaderProps) {
 
             {/* Mobile: compact actions + hamburger */}
             <div className='flex shrink-0 items-center gap-1.5 lg:hidden'>
+              <ChristmasSnowToggle />
               <DiscreetModeToggle />
               {showThemeSwitch && <ThemeSwitch />}
               {showAuthButtons && !loading && isAuthenticated && (

@@ -117,16 +117,29 @@ export function Stats(_props: StatsProps) {
     },
   ]
 
+  const accentClasses = [
+    'text-primary',
+    'text-success',
+    'text-warning',
+    'text-primary',
+  ] as const
+
   return (
-    <div className='border-border/50 bg-card/45 relative z-10 border-y backdrop-blur-xs'>
+    <div className='border-border/50 bg-card/50 relative z-10 overflow-hidden border-y backdrop-blur-xs'>
+      <div
+        aria-hidden='true'
+        className='christmas-ornament christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-65'
+      />
       <div className='mx-auto max-w-6xl px-6 py-10 md:py-12'>
         <div className='grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12'>
-          {stats.map((s) => (
+          {stats.map((s, idx) => (
             <div
               key={s.label}
               className='flex flex-col items-center text-center'
             >
-              <span className='font-editorial text-primary text-2xl font-semibold tracking-tight md:text-3xl'>
+              <span
+                className={`font-editorial text-2xl font-semibold tracking-tight md:text-3xl ${accentClasses[idx % accentClasses.length]}`}
+              >
                 <Counter end={s.end} suffix={s.suffix} decimals={s.decimals} />
               </span>
               <span className='text-muted-foreground mt-2 text-xs'>

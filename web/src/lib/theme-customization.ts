@@ -26,6 +26,11 @@ For commercial licensing, please contact support@quantumnous.com
 export const THEME_PRESETS = [
   {
     value: 'default',
+    name: 'Yuletide Hearth',
+    swatches: ['oklch(0.625 0.198 25)', 'oklch(0.555 0.138 158)'],
+  },
+  {
+    value: 'zmeowo-velvet',
     name: 'Zmeowo Velvet',
     swatches: ['oklch(0.792 0.096 76)', 'oklch(0.672 0.152 10)'],
   },

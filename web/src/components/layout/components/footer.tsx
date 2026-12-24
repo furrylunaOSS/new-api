@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { Snowflake } from 'lucide-react'
 import { Fragment, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -249,10 +250,14 @@ export function Footer(props: FooterProps) {
     return (
       <footer
         className={cn(
-          'border-border/40 relative z-10 border-t',
+          'border-border/40 relative z-10 overflow-hidden border-t',
           props.className
         )}
       >
+        <div
+          aria-hidden='true'
+          className='christmas-ornament christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-60'
+        />
         <div className='mx-auto w-full max-w-6xl px-6 py-5'>
           <div className='bg-muted/20 border-border/50 flex flex-col items-center justify-between gap-4 rounded-2xl border px-4 py-4 backdrop-blur-sm sm:flex-row sm:px-5'>
             <HtmlContent
@@ -273,8 +278,15 @@ export function Footer(props: FooterProps) {
 
   return (
     <footer
-      className={cn('border-border/40 relative z-10 border-t', props.className)}
+      className={cn(
+        'border-border/40 relative z-10 overflow-hidden border-t',
+        props.className
+      )}
     >
+      <div
+        aria-hidden='true'
+        className='christmas-ornament christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-60'
+      />
       <div className='mx-auto max-w-6xl px-6 py-12 md:py-16'>
         <div className='flex flex-col justify-between gap-10 md:flex-row md:gap-16'>
           {/* Brand column */}
@@ -290,11 +302,18 @@ export function Footer(props: FooterProps) {
               <span className='font-editorial text-base font-semibold tracking-wide'>
                 {displayName}
               </span>
+              <Snowflake
+                aria-hidden='true'
+                className='christmas-ornament text-primary/80 size-3.5'
+              />
             </Link>
             <p className='text-muted-foreground/70 mt-3 max-w-[240px] text-xs leading-relaxed'>
               {t(
                 'Zero-retention streaming gateway for interactive fiction and roleplay clients.'
               )}
+            </p>
+            <p className='christmas-ornament text-primary/80 mt-2 font-mono text-[11px]'>
+              ✦ {t('Merry Christmas & Happy Yuletide Reading')}
             </p>
           </div>
 

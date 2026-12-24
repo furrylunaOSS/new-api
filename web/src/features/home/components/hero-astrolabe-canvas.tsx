@@ -31,6 +31,33 @@ interface StarNode {
   r: number
   vx: number
   vy: number
+  kind: 'gold' | 'crimson' | 'pine'
+}
+
+function drawNorthStar(
+  ctx: CanvasRenderingContext2D,
+  outerRadius: number,
+  innerRadius: number
+): void {
+  ctx.beginPath()
+  for (let i = 0; i < 16; i++) {
+    const theta = (i * Math.PI) / 8
+    let rad = innerRadius
+    if (i % 4 === 0) {
+      rad = outerRadius
+    } else if (i % 2 === 0) {
+      rad = outerRadius * 0.62
+    }
+    const px = Math.cos(theta) * rad
+    const py = Math.sin(theta) * rad
+    if (i === 0) {
+      ctx.moveTo(px, py)
+    } else {
+      ctx.lineTo(px, py)
+    }
+  }
+  ctx.closePath()
+  ctx.stroke()
 }
 
 export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
@@ -39,9 +66,13 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas) {
+      return
+    }
     const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    if (!ctx) {
+      return
+    }
 
     let width = 0
     let height = 0
@@ -54,17 +85,21 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
       '(prefers-reduced-motion: reduce)'
     ).matches
 
-    const stars: StarNode[] = Array.from({ length: 32 }, () => ({
+    const kinds: readonly StarNode['kind'][] = ['gold', 'crimson', 'pine']
+    const stars: StarNode[] = Array.from({ length: 34 }, (_, index) => ({
       x: Math.random(),
       y: Math.random(),
-      r: Math.random() * 1.4 + 0.5,
+      r: Math.random() * 1.5 + 0.6,
       vx: (Math.random() - 0.5) * 0.00022,
       vy: (Math.random() - 0.5) * 0.00022,
+      kind: kinds[index % kinds.length],
     }))
 
     const resize = () => {
       const parent = canvas.parentElement
-      if (!parent) return
+      if (!parent) {
+        return
+      }
       const rect = parent.getBoundingClientRect()
       width = canvas.width = Math.max(1, Math.floor(rect.width))
       height = canvas.height = Math.max(1, Math.floor(rect.height))
@@ -82,8 +117,19 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
     }
 
     const isLight = resolvedTheme === 'light'
-    const goldRgb = isLight ? '143, 97, 36' : '220, 179, 118'
-    const roseRgb = isLight ? '161, 40, 63' : '217, 100, 124'
+    const goldRgb = isLight ? '184, 126, 38' : '236, 198, 118'
+    const crimsonRgb = isLight ? '185, 38, 44' : '232, 78, 72'
+    const pineRgb = isLight ? '38, 118, 82' : '92, 198, 146'
+
+    const getRgbForKind = (kind: StarNode['kind']) => {
+      if (kind === 'crimson') {
+        return crimsonRgb
+      }
+      if (kind === 'pine') {
+        return pineRgb
+      }
+      return goldRgb
+    }
 
     const drawFrame = () => {
       ctx.clearRect(0, 0, width, height)
@@ -96,19 +142,32 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
       ctx.translate(cx, cy)
       ctx.rotate(angle)
 
-      ctx.strokeStyle = `rgba(${goldRgb}, 0.16)`
+      // Outer golden Yuletide celestial ring
+      ctx.strokeStyle = `rgba(${goldRgb}, 0.18)`
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.arc(0, 0, radius, 0, Math.PI * 2)
       ctx.stroke()
 
-      ctx.setLineDash([3, 7])
-      ctx.strokeStyle = `rgba(${roseRgb}, 0.18)`
+      // Middle Holly Crimson dashed ring
+      ctx.setLineDash([4, 7])
+      ctx.strokeStyle = `rgba(${crimsonRgb}, 0.22)`
       ctx.beginPath()
-      ctx.arc(0, 0, radius * 0.76, 0, Math.PI * 2)
+      ctx.arc(0, 0, radius * 0.78, 0, Math.PI * 2)
       ctx.stroke()
 
+      // Inner Nord Pine Evergreen ring
+      ctx.setLineDash([2, 6])
+      ctx.strokeStyle = `rgba(${pineRgb}, 0.2)`
+      ctx.beginPath()
+      ctx.arc(0, 0, radius * 0.54, 0, Math.PI * 2)
+      ctx.stroke()
+
+      // Bethlehem / North Star rose at astrolabe center
       ctx.setLineDash([])
+      ctx.strokeStyle = `rgba(${goldRgb}, 0.16)`
+      drawNorthStar(ctx, radius * 0.22, radius * 0.05)
+
       ctx.strokeStyle = `rgba(${goldRgb}, 0.09)`
       ctx.beginPath()
       ctx.moveTo(-radius * 1.15, 0)
@@ -126,11 +185,24 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
         }
         const sx = star.x * width
         const sy = star.y * height
+        const nodeRgb = getRgbForKind(star.kind)
 
-        ctx.fillStyle = `rgba(${goldRgb}, 0.32)`
+        ctx.fillStyle = `rgba(${nodeRgb}, 0.36)`
         ctx.beginPath()
         ctx.arc(sx, sy, star.r, 0, Math.PI * 2)
         ctx.fill()
+
+        if (i % 4 === 0) {
+          ctx.strokeStyle = `rgba(${nodeRgb}, 0.28)`
+          ctx.lineWidth = 0.85
+          const arm = star.r * 2.4
+          ctx.beginPath()
+          ctx.moveTo(sx - arm, sy)
+          ctx.lineTo(sx + arm, sy)
+          ctx.moveTo(sx, sy - arm)
+          ctx.lineTo(sx, sy + arm)
+          ctx.stroke()
+        }
 
         for (let j = i + 1; j < stars.length; j++) {
           const peer = stars[j]
@@ -148,7 +220,7 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
       }
 
       if (!reducedMotion) {
-        angle += 0.0016
+        angle += 0.0015
         frameId = window.requestAnimationFrame(drawFrame)
       }
     }
@@ -158,7 +230,9 @@ export function HeroAstrolabeCanvas(props: HeroAstrolabeCanvasProps) {
     return () => {
       window.removeEventListener('resize', resize)
       window.removeEventListener('mousemove', onMouseMove)
-      if (frameId) window.cancelAnimationFrame(frameId)
+      if (frameId) {
+        window.cancelAnimationFrame(frameId)
+      }
     }
   }, [resolvedTheme])
 

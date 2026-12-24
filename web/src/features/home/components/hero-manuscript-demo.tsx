@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { RotateCcw, Sparkles } from 'lucide-react'
+import { RotateCcw, Snowflake, Sparkles } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -34,13 +34,13 @@ export function HeroManuscriptDemo(props: HeroManuscriptDemoProps) {
   const [subtextOpen, setSubtextOpen] = useState(false)
 
   const stageSetup = t(
-    'Warm lamplight falls across the silver cufflink on the desk. He does not reach for it right away; his gaze lingers on your rain-dampened collar as his knuckles tap once against the mahogany edge.'
+    'Hearthfire glints across the silver cufflink beside a mug of spiced cider. He does not reach for it right away; his gaze lingers on the melting snowflakes along your collar as his knuckles tap once against the cedarwood desk.'
   )
   const dialogueLine = t(
-    '"Three years without a word, and you knock on my door in a storm just to settle a storage fee?"'
+    '"Three winters without a word, and you knock on my door on Christmas Eve just to settle a storage fee?"'
   )
   const closingAction = t(
-    'He sets his silver-rimmed glasses between the open pages, steps half a pace closer, and presses a dry handkerchief into your palm: "You cannot afford the interest. Dry your hair first — until the rain stops, the lock stays mine."'
+    'He tucks a sprig of holly between the open pages, steps half a pace closer, and presses a warm wool scarf into your palm: "You cannot afford the interest. Warm your hands by the fire first — until the snowstorm clears, the lock stays mine."'
   )
 
   const totalChars = dialogueLine.length + closingAction.length
@@ -85,10 +85,16 @@ export function HeroManuscriptDemo(props: HeroManuscriptDemoProps) {
   return (
     <div
       className={cn(
-        'zmeowo-sensitive bg-card border-primary/35 relative w-full max-w-xl border p-5 shadow-[0_28px_72px_-24px_rgba(0,0,0,0.65)] sm:p-6',
+        'zmeowo-sensitive bg-card border-primary/35 relative w-full max-w-xl overflow-hidden border p-5 shadow-[0_28px_72px_-24px_rgba(0,0,0,0.65)] sm:p-6',
         props.className
       )}
     >
+      {/* Yuletide diagonal holly-and-crimson ribbon accent */}
+      <div
+        aria-hidden='true'
+        className='christmas-ornament christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-1 opacity-85'
+      />
+
       {/* Inner bookplate hairline frame */}
       <div
         aria-hidden='true'
@@ -105,18 +111,22 @@ export function HeroManuscriptDemo(props: HeroManuscriptDemoProps) {
       />
       <span
         aria-hidden='true'
-        className='border-primary pointer-events-none absolute -bottom-px -left-px size-2.5 border-b-2 border-l-2'
+        className='border-chart-2 pointer-events-none absolute -bottom-px -left-px size-2.5 border-b-2 border-l-2'
       />
       <span
         aria-hidden='true'
-        className='border-primary pointer-events-none absolute -right-px -bottom-px size-2.5 border-r-2 border-b-2'
+        className='border-chart-2 pointer-events-none absolute -right-px -bottom-px size-2.5 border-r-2 border-b-2'
       />
 
       {/* Manuscript Top Header */}
       <div className='border-border/80 relative z-10 mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-xs'>
         <div className='flex flex-wrap items-center gap-2'>
+          <Snowflake
+            aria-hidden='true'
+            className='christmas-ornament text-primary size-3.5 shrink-0'
+          />
           <span className='font-editorial text-foreground text-sm font-semibold'>
-            {t('Rainy Night Pact · Act III')}
+            {t('Snowy Eve Hearth · Act III')}
           </span>
           <span className='text-muted-foreground font-mono'>
             claude-sonnet-4-5
@@ -125,7 +135,7 @@ export function HeroManuscriptDemo(props: HeroManuscriptDemoProps) {
 
         <div className='flex items-center gap-2'>
           <span className='border-chart-2/40 bg-chart-2/12 text-chart-2 border px-2 py-0.5 text-[11px] font-medium'>
-            {t('Two-Character Scene')}
+            {t('Yuletide Scene')}
           </span>
           <Button
             type='button'
@@ -186,7 +196,7 @@ export function HeroManuscriptDemo(props: HeroManuscriptDemoProps) {
         {subtextOpen && (
           <p className='font-editorial text-foreground mt-2 text-[13px] leading-relaxed'>
             {t(
-              '"His hands are freezing... still talking about settling accounts while his thumb never stopped tracing the engraved date inside that cufflink."'
+              '"His fingers are still warm from the hearth... talking about settling accounts on Christmas Eve while his thumb never stopped tracing the engraved winter date inside that cufflink."'
             )}
           </p>
         )}

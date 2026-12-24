@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Settings, Zap, BarChart3 } from 'lucide-react'
+import { BarChart3, Settings, Snowflake, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { AnimateInView } from '@/components/animate-in-view'
@@ -55,8 +55,16 @@ export function HowItWorks() {
     <section className='border-border/50 relative z-10 border-t px-6 py-24 md:py-32'>
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 text-center md:mb-20'>
-          <p className='text-primary mb-3 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
-            {t('How It Works')}
+          <p className='text-primary mb-3 inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
+            <Snowflake
+              className='christmas-ornament size-3.5'
+              aria-hidden='true'
+            />
+            <span>{t('How It Works')}</span>
+            <Snowflake
+              className='christmas-ornament size-3.5'
+              aria-hidden='true'
+            />
           </p>
           <h2 className='font-editorial text-2xl font-semibold tracking-tight md:text-3xl'>
             {t('Three steps to get started')}

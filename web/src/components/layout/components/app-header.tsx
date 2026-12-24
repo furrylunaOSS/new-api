@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { ChristmasSnowToggle } from '@/components/christmas-snow-toggle'
 import { ConfigDrawer } from '@/components/config-drawer'
 import { DiscreetModeToggle } from '@/components/discreet-mode-toggle'
 import { LanguageSwitcher } from '@/components/language-switcher'
@@ -145,6 +146,7 @@ export function AppHeader({
               loading={notifications.loading}
             />
           )}
+          <ChristmasSnowToggle />
           <DiscreetModeToggle />
           <LanguageSwitcher />
           {showConfigDrawer && <ConfigDrawer />}

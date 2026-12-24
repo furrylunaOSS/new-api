@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { Link } from '@tanstack/react-router'
+import { Snowflake } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import {
@@ -78,6 +79,12 @@ export function SystemBrand(props: SystemBrandProps) {
         <span className='font-editorial max-w-[12rem] truncate tracking-wide'>
           {name}
         </span>
+        {!discreetEnabled && (
+          <Snowflake
+            aria-hidden='true'
+            className='christmas-ornament text-primary/75 size-3 shrink-0'
+          />
+        )}
       </Link>
     )
   }
@@ -98,8 +105,14 @@ export function SystemBrand(props: SystemBrandProps) {
             />
           </div>
           <div className='grid flex-1 text-start text-sm leading-tight group-data-[collapsible=icon]:hidden'>
-            <span className='font-editorial truncate font-semibold tracking-wide'>
-              {name}
+            <span className='font-editorial flex items-center gap-1.5 truncate font-semibold tracking-wide'>
+              <span className='truncate'>{name}</span>
+              {!discreetEnabled && (
+                <Snowflake
+                  aria-hidden='true'
+                  className='christmas-ornament text-primary/80 size-3 shrink-0'
+                />
+              )}
             </span>
             <span className='text-muted-foreground truncate font-mono text-xs'>
               {version}
