@@ -127,7 +127,7 @@ func queryTopCallersInWindow(startUnix int64, endUnix int64, limit int) ([]calle
 	}
 	tx := LOG_DB.Model(&Log{}).
 		Select("user_id, MAX(username) AS max_username, COUNT(*) AS call_count, COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS total_tokens").
-		Where("type = ? AND user_id > 0 AND created_at >= ?", LogTypeConsume, startUnix)
+		Where("type = ? AND user_id > 0 AND created_at >= ? AND (quota > 0 OR prompt_tokens > 0 OR completion_tokens > 0)", LogTypeConsume, startUnix)
 	if endUnix > 0 {
 		tx = tx.Where("created_at < ?", endUnix)
 	}
@@ -294,13 +294,23 @@ func SettleYesterdayDailyCallRebateIfNeeded() error {
 			return tx.Create(&sentinel).Error
 		}
 
+		allowedProviders := []string{
+			PaymentProviderEpay,
+			PaymentProviderStripe,
+			PaymentProviderCreem,
+			PaymentProviderWaffo,
+			PaymentProviderWaffoPancake,
+		}
+
 		for idx, caller := range topRows {
 			rank := idx + 1
 			var topUps []TopUp
 			if err := tx.Where(
-				"user_id = ? AND status = ? AND complete_time >= ? AND complete_time < ?",
+				"user_id = ? AND status = ? AND payment_method <> ? AND payment_provider IN ? AND complete_time >= ? AND complete_time < ?",
 				caller.UserId,
 				common.TopUpStatusSuccess,
+				PaymentMethodBalance,
+				allowedProviders,
 				yesterdayStartUnix,
 				todayStartUnix,
 			).Find(&topUps).Error; err != nil {
@@ -308,14 +318,8 @@ func SettleYesterdayDailyCallRebateIfNeeded() error {
 			}
 
 			var rechargedQuota int64
-			for _, tu := range topUps {
-				units := float64(tu.Amount)
-				if units <= 0 && tu.Money > 0 {
-					units = tu.Money
-				}
-				if units > 0 {
-					rechargedQuota += int64(math.Round(units * common.QuotaPerUnit))
-				}
+			for i := range topUps {
+				rechargedQuota += ComputePaidTopUpBaseQuota(&topUps[i])
 			}
 
 			rebateQuota := (rechargedQuota * DailyTop3RebateRatePct) / 100

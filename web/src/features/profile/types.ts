@@ -220,6 +220,12 @@ export interface CheckinStats {
   checkin_count: number
   /** Check-in records for the queried month */
   records: CheckinRecord[]
+  /** Available makeup check-in cards (1 granted per ¥5 cumulative paid recharge) */
+  makeup_cards?: number
+  /** Current cumulative paid recharge progress toward next makeup card (in quota) */
+  makeup_topup_progress_quota?: number
+  /** Quota threshold per makeup card (2,500,000 = ¥5) */
+  makeup_topup_threshold_quota?: number
 }
 
 /**
@@ -238,4 +244,10 @@ export interface CheckinStatusResponse {
 export interface CheckinResponse {
   /** Quota awarded for this check-in */
   quota_awarded: number
+  checkin_date?: string
+  makeup_cards?: number
+  daily_quota_awarded?: number
+  streak_bonus_awarded?: number
+  monthly_bonus_awarded?: number
+  lucky_bonus_awarded?: number
 }

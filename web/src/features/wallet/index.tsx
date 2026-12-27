@@ -304,7 +304,7 @@ export function Wallet(props: WalletProps) {
                 </span>
                 <span className='text-foreground font-medium'>
                   {t(
-                    'Daily Top 3 API Callers each receive a 5% recharge quota rebate at 24:00 settlement.'
+                    'Every ¥5 cumulative paid recharge grants 1 makeup check-in card · Daily TOP 3 API callers receive a 5% paid recharge rebate at 24:00.'
                   )}
                 </span>
               </div>

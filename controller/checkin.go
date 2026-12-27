@@ -19,7 +19,6 @@ func GetCheckinStatus(c *gin.Context) {
 		return
 	}
 	userId := c.GetInt("id")
-	// 获取月份参数，默认为当前月份
 	month := c.DefaultQuery("month", time.Now().Format("2006-01"))
 
 	stats, err := model.GetUserCheckinStats(userId, month)
@@ -58,5 +57,38 @@ func DoCheckin(c *gin.Context) {
 	common.ApiSuccessT(c, "Check-in successful", gin.H{
 		"quota_awarded": checkin.QuotaAwarded,
 		"checkin_date":  checkin.CheckinDate,
+	})
+}
+
+// DoMakeupCheckin 消耗 1 张补签卡补签当月漏签日期
+func DoMakeupCheckin(c *gin.Context) {
+	setting := operation_setting.GetCheckinSetting()
+	if !setting.Enabled {
+		common.ApiErrorT(c, "Check-in feature is not enabled")
+		return
+	}
+
+	var req struct {
+		Date string `json:"date"`
+	}
+	if err := c.ShouldBindJSON(&req); err != nil || req.Date == "" {
+		common.ApiErrorMsg(c, "请选择需要补签的日期")
+		return
+	}
+
+	userId := c.GetInt("id")
+	checkin, remainingCards, err := model.UserMakeupCheckin(userId, req.Date)
+	if err != nil {
+		common.ApiError(c, err)
+		return
+	}
+	model.RecordLog(userId, model.LogTypeSystem, common.NewMessage("Makeup check-in ({{date}}), received {{quota}}", map[string]any{
+		"date":  checkin.CheckinDate,
+		"quota": logger.FormatQuota(checkin.QuotaAwarded),
+	}))
+	common.ApiSuccess(c, gin.H{
+		"quota_awarded": checkin.QuotaAwarded,
+		"checkin_date":  checkin.CheckinDate,
+		"makeup_cards":  remainingCards,
 	})
 }
