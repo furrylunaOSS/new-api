@@ -16,10 +16,16 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { api, type ApiResponse } from '@/lib/api'
+import { api } from '@/lib/api'
 
 import { LUCKY_TIERS } from './constants'
 import type { DrawCount, LuckyTier, PityTriggerKind } from './types'
+
+export interface ApiEnvelope<T> {
+  success: boolean
+  message?: string
+  data?: T
+}
 
 export const QUOTA_PER_UNIT_DEFAULT = 500_000
 
@@ -69,18 +75,21 @@ export interface ServerLotteryDrawResult {
 }
 
 export async function fetchUserLotteryStatus(): Promise<
-  ApiResponse<ServerLotteryStatus>
+  ApiEnvelope<ServerLotteryStatus>
 > {
-  return api.get<ApiResponse<ServerLotteryStatus>>('/api/user/lottery')
+  const { data } =
+    await api.get<ApiEnvelope<ServerLotteryStatus>>('/api/user/lottery')
+  return data
 }
 
 export async function drawUserLotteryBatch(
   count: DrawCount
-): Promise<ApiResponse<ServerLotteryDrawResult>> {
-  return api.post<ApiResponse<ServerLotteryDrawResult>>(
+): Promise<ApiEnvelope<ServerLotteryDrawResult>> {
+  const { data } = await api.post<ApiEnvelope<ServerLotteryDrawResult>>(
     '/api/user/lottery/draw',
     { count }
   )
+  return data
 }
 
 export function formatAmountLabelFromUnit(unitAmount: number): string {

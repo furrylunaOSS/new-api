@@ -16,9 +16,15 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { api, type ApiResponse } from '@/lib/api'
+import { api } from '@/lib/api'
 
 import type { RankingPeriod } from '../types'
+
+interface ApiEnvelope<T> {
+  success: boolean
+  message?: string
+  data?: T
+}
 
 export type CallSortMetric = 'calls' | 'tokens'
 
@@ -56,20 +62,20 @@ export interface DailyRebateSummary {
 export async function fetchMaskedCallLeaderboard(
   period: RankingPeriod
 ): Promise<UserCallRankingEntry[]> {
-  const res = await api.get<ApiResponse<UserCallRankingEntry[]>>(
+  const { data: res } = await api.get<ApiEnvelope<UserCallRankingEntry[]>>(
     `/api/rankings/callers?period=${encodeURIComponent(period)}`
   )
-  if (res.success && Array.isArray(res.data)) {
+  if (res?.success && Array.isArray(res.data)) {
     return res.data
   }
   return []
 }
 
 export async function fetchDailyRebateSummary(): Promise<DailyRebateSummary> {
-  const res = await api.get<ApiResponse<DailyRebateSummary>>(
+  const { data: res } = await api.get<ApiEnvelope<DailyRebateSummary>>(
     '/api/rankings/daily-rebate'
   )
-  if (res.success && res.data) {
+  if (res?.success && res.data) {
     return res.data
   }
   return {
