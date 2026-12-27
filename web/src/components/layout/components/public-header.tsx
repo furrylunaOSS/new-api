@@ -20,13 +20,13 @@ import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ChristmasGarland } from '@/components/christmas-garland'
-import { ChristmasSnowToggle } from '@/components/christmas-snow-toggle'
 import { Dialog } from '@/components/dialog'
 import { DiscreetModeToggle } from '@/components/discreet-mode-toggle'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { NotificationPopover } from '@/components/notification-popover'
 import { ProfileDropdown } from '@/components/profile-dropdown'
+import { SpringLanternGarland } from '@/components/spring-lantern-garland'
+import { SpringPetalsToggle } from '@/components/spring-petals-toggle'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -221,11 +221,11 @@ export function PublicHeader(props: PublicHeaderProps) {
                 : 'border-border/45 h-16 border-b px-2'
             )}
           >
-            <ChristmasGarland
+            <SpringLanternGarland
               compact={scrolled}
               className={cn(
                 'absolute top-full',
-                scrolled ? 'inset-x-5 opacity-75' : 'inset-x-0 opacity-90'
+                scrolled ? 'inset-x-5 opacity-80' : 'inset-x-0 opacity-95'
               )}
             />
             {/* Logo */}
@@ -302,7 +302,7 @@ export function PublicHeader(props: PublicHeaderProps) {
               )}
 
               {showLanguageSwitcher && <LanguageSwitcher />}
-              <ChristmasSnowToggle />
+              <SpringPetalsToggle />
               <DiscreetModeToggle />
               {showThemeSwitch && <ThemeSwitch />}
               {showNotifications && (
@@ -328,7 +328,7 @@ export function PublicHeader(props: PublicHeaderProps) {
 
             {/* Mobile: compact actions + hamburger */}
             <div className='flex shrink-0 items-center gap-1.5 lg:hidden'>
-              <ChristmasSnowToggle />
+              <SpringPetalsToggle />
               <DiscreetModeToggle />
               {showThemeSwitch && <ThemeSwitch />}
               {showAuthButtons && !loading && isAuthenticated && (

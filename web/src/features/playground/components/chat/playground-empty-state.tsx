@@ -19,8 +19,8 @@ For commercial licensing, please contact support@quantumnous.com
 import {
   BookOpenIcon,
   FeatherIcon,
+  Flower2Icon,
   LayersIcon,
-  SnowflakeIcon,
   SparklesIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -34,7 +34,7 @@ type PlaygroundEmptyStateProps = {
 const starterPrompts = [
   {
     icon: FeatherIcon,
-    text: 'Write a restrained Christmas Eve reunion dialogue by the hearth between two estranged partners, focusing on micro-expressions and unspoken subtext.',
+    text: "Write a restrained New Year's Eve reunion dialogue beneath palace lanterns between two estranged partners, focusing on micro-expressions and unspoken subtext.",
   },
   {
     icon: BookOpenIcon,
@@ -56,21 +56,21 @@ export function PlaygroundEmptyState(props: PlaygroundEmptyStateProps) {
   return (
     <div className='flex min-h-[min(520px,calc(100svh-18rem))] items-center justify-center px-1 py-8 md:py-12'>
       <div className='grid w-full max-w-2xl gap-5 text-center'>
-        <div className='border-primary/30 bg-primary/10 text-primary relative mx-auto flex size-11 items-center justify-center rounded-xl border'>
+        <div className='border-warning/35 bg-primary/10 text-warning relative mx-auto flex size-11 items-center justify-center rounded-xl border'>
           <FeatherIcon className='size-5' aria-hidden='true' />
-          <SnowflakeIcon
-            className='christmas-ornament text-chart-2 absolute -top-1.5 -right-1.5 size-3.5'
+          <Flower2Icon
+            className='spring-ornament text-primary absolute -top-1.5 -right-1.5 size-3.5'
             aria-hidden='true'
           />
         </div>
 
         <div className='grid gap-2'>
-          <span className='text-primary inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase'>
-            <SnowflakeIcon
-              className='christmas-ornament size-3'
+          <span className='text-warning inline-flex items-center justify-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase'>
+            <Flower2Icon
+              className='spring-ornament text-primary size-3'
               aria-hidden='true'
             />
-            <span>ZMEOWO // YULETIDE SCRIPT STAGE</span>
+            <span>ZMEOWO // CRIMSON SPRING STAGE</span>
           </span>
           <h2 className='font-editorial text-xl font-semibold tracking-tight text-balance md:text-2xl'>
             {t('Start a playground chat')}

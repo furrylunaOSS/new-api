@@ -22,18 +22,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { ThemeProvider } from '@/context/theme-provider'
-import {
-  CHRISTMAS_SNOW_STORAGE_KEY,
-  useChristmasStore,
-} from '@/stores/christmas-store'
 import { useDiscreetModeStore } from '@/stores/discreet-mode-store'
+import {
+  SPRING_PETALS_STORAGE_KEY,
+  useSpringFestivalStore,
+} from '@/stores/spring-festival-store'
 
-import { ChristmasSnowToggle } from '../christmas-snow-toggle'
-import { ChristmasSnowfall } from '../christmas-snowfall'
+import { SpringPetalsCanvas } from '../spring-petals-canvas'
+import { SpringPetalsToggle } from '../spring-petals-toggle'
 
 beforeEach(() => {
   localStorage.clear()
-  useChristmasStore.getState().setSnowEnabled(true)
+  useSpringFestivalStore.getState().setPetalsEnabled(true)
   useDiscreetModeStore.getState().setEnabled(false)
 })
 
@@ -41,68 +41,68 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
   localStorage.clear()
-  useChristmasStore.getState().setSnowEnabled(true)
+  useSpringFestivalStore.getState().setPetalsEnabled(true)
   useDiscreetModeStore.getState().setEnabled(false)
 })
 
-describe('ChristmasSnowToggle & ChristmasSnowfall', () => {
-  it('toggles snowfall state, body data attribute, and localStorage persistence when clicked', async () => {
+describe('SpringPetalsToggle & SpringPetalsCanvas', () => {
+  it('toggles petals state, body data attribute, and localStorage persistence when clicked', async () => {
     const user = userEvent.setup()
     render(
       <TooltipProvider>
-        <ChristmasSnowToggle />
+        <SpringPetalsToggle />
       </TooltipProvider>
     )
 
     const toggleBtn = screen.getByRole('button')
     expect(toggleBtn).toHaveAttribute('aria-pressed', 'true')
-    expect(document.body).toHaveAttribute('data-zmeowo-snow', 'true')
+    expect(document.body).toHaveAttribute('data-zmeowo-petals', 'true')
 
     await user.click(toggleBtn)
 
     expect(toggleBtn).toHaveAttribute('aria-pressed', 'false')
-    expect(document.body).toHaveAttribute('data-zmeowo-snow', 'false')
-    expect(localStorage.getItem(CHRISTMAS_SNOW_STORAGE_KEY)).toBe('false')
+    expect(document.body).toHaveAttribute('data-zmeowo-petals', 'false')
+    expect(localStorage.getItem(SPRING_PETALS_STORAGE_KEY)).toBe('false')
 
     await user.click(toggleBtn)
 
     expect(toggleBtn).toHaveAttribute('aria-pressed', 'true')
-    expect(document.body).toHaveAttribute('data-zmeowo-snow', 'true')
-    expect(localStorage.getItem(CHRISTMAS_SNOW_STORAGE_KEY)).toBeNull()
+    expect(document.body).toHaveAttribute('data-zmeowo-petals', 'true')
+    expect(localStorage.getItem(SPRING_PETALS_STORAGE_KEY)).toBeNull()
   })
 
-  it('unmounts snowfall canvas when snowfall is disabled or discreet mode is enabled', () => {
+  it('unmounts petals canvas when petals are disabled or discreet mode is enabled', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
 
     const view = render(
       <ThemeProvider>
-        <ChristmasSnowfall />
+        <SpringPetalsCanvas />
       </ThemeProvider>
     )
 
     expect(
-      view.container.querySelector('[data-slot="christmas-snowfall"]')
+      view.container.querySelector('[data-slot="spring-petals-canvas"]')
     ).not.toBeNull()
 
-    useChristmasStore.getState().setSnowEnabled(false)
+    useSpringFestivalStore.getState().setPetalsEnabled(false)
     view.rerender(
       <ThemeProvider>
-        <ChristmasSnowfall />
+        <SpringPetalsCanvas />
       </ThemeProvider>
     )
     expect(
-      view.container.querySelector('[data-slot="christmas-snowfall"]')
+      view.container.querySelector('[data-slot="spring-petals-canvas"]')
     ).toBeNull()
 
-    useChristmasStore.getState().setSnowEnabled(true)
+    useSpringFestivalStore.getState().setPetalsEnabled(true)
     useDiscreetModeStore.getState().setEnabled(true)
     view.rerender(
       <ThemeProvider>
-        <ChristmasSnowfall />
+        <SpringPetalsCanvas />
       </ThemeProvider>
     )
     expect(
-      view.container.querySelector('[data-slot="christmas-snowfall"]')
+      view.container.querySelector('[data-slot="spring-petals-canvas"]')
     ).toBeNull()
   })
 })

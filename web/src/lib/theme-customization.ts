@@ -26,8 +26,8 @@ For commercial licensing, please contact support@quantumnous.com
 export const THEME_PRESETS = [
   {
     value: 'default',
-    name: 'Yuletide Hearth',
-    swatches: ['oklch(0.625 0.198 25)', 'oklch(0.555 0.138 158)'],
+    name: 'Crimson Spring',
+    swatches: ['oklch(0.635 0.212 28)', 'oklch(0.838 0.148 82)'],
   },
   {
     value: 'zmeowo-velvet',

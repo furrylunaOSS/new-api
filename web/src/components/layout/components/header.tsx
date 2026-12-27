@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { ChristmasGarland } from '@/components/christmas-garland'
+import { SpringLanternGarland } from '@/components/spring-lantern-garland'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { cn } from '@/lib/utils'
 
@@ -35,9 +35,9 @@ export function Header({ className, children, ...props }: HeaderProps) {
         <SidebarTrigger variant='ghost' className='size-8' />
         {children}
       </div>
-      <ChristmasGarland
+      <SpringLanternGarland
         compact
-        className='absolute inset-x-0 top-full opacity-85'
+        className='absolute inset-x-0 top-full opacity-90'
       />
     </header>
   )

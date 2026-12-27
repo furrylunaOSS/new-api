@@ -119,16 +119,16 @@ export function Stats(_props: StatsProps) {
 
   const accentClasses = [
     'text-primary',
+    'text-warning',
     'text-success',
     'text-warning',
-    'text-primary',
   ] as const
 
   return (
-    <div className='border-border/50 bg-card/50 relative z-10 overflow-hidden border-y backdrop-blur-xs'>
+    <div className='border-warning/20 bg-card/55 relative z-10 overflow-hidden border-y backdrop-blur-xs'>
       <div
         aria-hidden='true'
-        className='christmas-ornament christmas-candy-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-65'
+        className='spring-ornament spring-brocade-ribbon pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-70'
       />
       <div className='mx-auto max-w-6xl px-6 py-10 md:py-12'>
         <div className='grid grid-cols-2 gap-8 md:grid-cols-4 md:gap-12'>

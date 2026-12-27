@@ -86,6 +86,10 @@ export function useTopNavLinks(): TopNavLink[] {
     links.push({ title: t('Rankings'), href: '/rankings', requiresAuth })
   }
 
+  // Spring Lucky Draw & Privacy-Masked Call Leaderboard
+  links.push({ title: t('Spring Lucky Draw'), href: '/lucky-draw' })
+  links.push({ title: t('Call Leaderboard'), href: '/leaderboard' })
+
   // Docs (supports external links)
   if (modules?.docs !== false) {
     if (docsLink) {

@@ -16,7 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-import { Snowflake } from 'lucide-react'
+import { Flower2 } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -27,27 +27,27 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
-import { useChristmasStore } from '@/stores/christmas-store'
+import { useSpringFestivalStore } from '@/stores/spring-festival-store'
 
-export interface ChristmasSnowToggleProps {
+export interface SpringPetalsToggleProps {
   className?: string
 }
 
-export function ChristmasSnowToggle(props: ChristmasSnowToggleProps) {
+export function SpringPetalsToggle(props: SpringPetalsToggleProps) {
   const { t } = useTranslation()
-  const snowEnabled = useChristmasStore((state) => state.snowEnabled)
-  const toggleSnow = useChristmasStore((state) => state.toggleSnow)
+  const petalsEnabled = useSpringFestivalStore((state) => state.petalsEnabled)
+  const togglePetals = useSpringFestivalStore((state) => state.togglePetals)
 
   useEffect(() => {
     document.body.setAttribute(
-      'data-zmeowo-snow',
-      snowEnabled ? 'true' : 'false'
+      'data-zmeowo-petals',
+      petalsEnabled ? 'true' : 'false'
     )
-  }, [snowEnabled])
+  }, [petalsEnabled])
 
-  const label = snowEnabled
-    ? t('Disable snowfall effect')
-    : t('Enable snowfall effect')
+  const label = petalsEnabled
+    ? t('Disable plum blossom & gold foil')
+    : t('Enable plum blossom & gold foil')
 
   return (
     <Tooltip>
@@ -58,20 +58,20 @@ export function ChristmasSnowToggle(props: ChristmasSnowToggleProps) {
             variant='ghost'
             size='icon'
             aria-label={label}
-            aria-pressed={snowEnabled}
-            onClick={toggleSnow}
+            aria-pressed={petalsEnabled}
+            onClick={togglePetals}
             className={cn(
-              'christmas-ornament size-8 transition-colors',
-              snowEnabled && 'bg-primary/12 text-primary hover:bg-primary/18',
+              'spring-ornament size-8 transition-colors',
+              petalsEnabled && 'bg-primary/14 text-warning hover:bg-primary/20',
               props.className
             )}
           />
         }
       >
-        <Snowflake
+        <Flower2
           className={cn(
             'size-[1.02rem] transition-transform duration-300',
-            snowEnabled && 'rotate-12'
+            petalsEnabled && 'rotate-12'
           )}
           aria-hidden='true'
         />

@@ -16,6 +16,8 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { Link } from '@tanstack/react-router'
+import { ArrowRight, Crown } from 'lucide-react'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -289,6 +291,31 @@ export function Wallet(props: WalletProps) {
         <SectionPageLayout.Content>
           <div className='mx-auto flex w-full max-w-7xl flex-col gap-4 sm:gap-5'>
             <WalletStatsCard user={user} loading={userLoading} />
+
+            <div className='border-warning/35 bg-card/85 relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border px-4 py-3 sm:flex-row sm:items-center'>
+              <div
+                aria-hidden='true'
+                className='spring-ornament spring-brocade-ribbon pointer-events-none absolute inset-x-0 top-0 h-[3px] opacity-85'
+              />
+              <div className='flex flex-wrap items-center gap-2 text-xs sm:text-sm'>
+                <span className='inline-flex items-center gap-1 rounded-xs border border-[#ffd875]/65 bg-[#b81d18] px-2 py-0.5 font-serif text-[11px] leading-none font-bold tracking-widest text-[#fff3cc]'>
+                  <Crown className='size-3 text-[#ffe380]' aria-hidden='true' />
+                  {t('Daily Rebate')}
+                </span>
+                <span className='text-foreground font-medium'>
+                  {t(
+                    'Daily Top 3 API Callers each receive a 5% recharge quota rebate at 24:00 settlement.'
+                  )}
+                </span>
+              </div>
+              <Link
+                to='/leaderboard'
+                className='border-warning/45 bg-warning/14 text-warning hover:bg-warning/22 inline-flex shrink-0 items-center gap-1 self-start rounded-full border px-3 py-1 text-xs font-semibold transition-colors sm:self-auto'
+              >
+                <span>{t('View Daily Call Leaderboard')}</span>
+                <ArrowRight className='size-3.5' aria-hidden='true' />
+              </Link>
+            </div>
 
             <div
               className={

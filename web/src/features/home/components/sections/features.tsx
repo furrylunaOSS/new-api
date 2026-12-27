@@ -25,7 +25,7 @@ import {
   DollarSign,
   Users,
   HeartHandshake,
-  Snowflake,
+  Flower2,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -192,9 +192,9 @@ export function Features(_props: FeaturesProps) {
     <section className='relative z-10 px-6 py-24 md:py-32'>
       <div className='mx-auto max-w-6xl'>
         <AnimateInView className='mb-16 max-w-xl'>
-          <p className='text-primary mb-3 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
-            <Snowflake
-              className='christmas-ornament size-3.5'
+          <p className='text-warning mb-3 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
+            <Flower2
+              className='spring-ornament text-primary size-3.5'
               aria-hidden='true'
             />
             <span>{t('Core Capabilities')}</span>
