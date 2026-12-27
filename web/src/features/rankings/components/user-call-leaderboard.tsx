@@ -16,11 +16,13 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { useQuery } from '@tanstack/react-query'
 import {
   Coins,
   Crown,
   EyeOff,
   Flame,
+  Inbox,
   ShieldCheck,
   Sparkles,
   Zap,
@@ -28,21 +30,23 @@ import {
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Skeleton } from '@/components/ui/skeleton'
 import { toIntlLocale } from '@/i18n/languages'
 import { formatCompactNumber, formatNumber } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
+import {
+  type CallSortMetric,
+  fetchMaskedCallLeaderboard,
+  type UserCallRankingEntry,
+} from '../api/call-leaderboard'
 import { getDailyRebatePercentLabel } from '../lib/daily-rebate'
 import { getMaskedAvatarGlyph } from '../lib/mask-username'
 import type { RankingPeriod } from '../types'
-import {
-  type CallSortMetric,
-  getMaskedCallLeaderboard,
-  type UserCallRankingEntry,
-} from './user-call-leaderboard-data'
 
 export interface UserCallLeaderboardProps {
   period: RankingPeriod
+  entries?: readonly UserCallRankingEntry[]
   className?: string
 }
 
@@ -84,11 +88,11 @@ function PodiumCallerCard(props: {
   const meta = PODIUM_META[props.rank]
   const rebateLabel = getDailyRebatePercentLabel(props.rank)
   const displayIdentity = props.pseudonymOnly
-    ? props.entry.pseudonymCode
-    : props.entry.maskedName
+    ? props.entry.alias_code
+    : props.entry.masked_name
   const avatarGlyph = props.pseudonymOnly
     ? String(props.rank)
-    : getMaskedAvatarGlyph(props.entry.maskedName)
+    : getMaskedAvatarGlyph(props.entry.masked_name)
 
   return (
     <div
@@ -110,7 +114,7 @@ function PodiumCallerCard(props: {
         className='spring-ornament spring-brocade-ribbon pointer-events-none absolute inset-x-0 top-0 h-[3px] opacity-80'
       />
 
-      {/* Top Cinnabar Seal & Honorific */}
+      {/* Top Rank Badge */}
       <div className='relative z-10 flex items-center justify-between gap-2'>
         <span
           className={cn(
@@ -124,8 +128,8 @@ function PodiumCallerCard(props: {
           TOP {props.rank}
         </span>
 
-        <span className='border-warning/30 bg-warning/10 text-warning rounded-full border px-2.5 py-0.5 text-[11px] font-medium'>
-          {t(props.entry.honorificKey)}
+        <span className='border-warning/30 bg-warning/10 text-warning rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums'>
+          {props.entry.call_share_pct.toFixed(1)}%
         </span>
       </div>
 
@@ -145,7 +149,7 @@ function PodiumCallerCard(props: {
             {displayIdentity}
           </div>
           <div className='text-muted-foreground mt-0.5 truncate text-xs'>
-            {props.entry.favoriteClient}
+            {t('Privacy Masking Active')}
           </div>
         </div>
       </div>
@@ -165,8 +169,8 @@ function PodiumCallerCard(props: {
         </div>
       )}
 
-      {/* Invocation & Token Telemetry */}
-      <div className='border-border/60 relative z-10 grid grid-cols-3 gap-2 border-t pt-3.5 text-center'>
+      {/* Real Invocation & Token Telemetry */}
+      <div className='border-border/60 relative z-10 grid grid-cols-2 gap-2 border-t pt-3.5'>
         <div className='text-left'>
           <div className='text-muted-foreground text-[11px]'>
             {t('API Calls')}
@@ -177,25 +181,16 @@ function PodiumCallerCard(props: {
               meta.accentText
             )}
           >
-            {formatNumber(props.entry.callCount, props.locale)}
-          </div>
-        </div>
-
-        <div>
-          <div className='text-muted-foreground text-[11px]'>
-            {t('Token Volume')}
-          </div>
-          <div className='text-foreground mt-0.5 font-mono text-sm font-semibold tabular-nums'>
-            {formatCompactNumber(props.entry.totalTokens, props.locale)}
+            {formatNumber(props.entry.call_count, props.locale)}
           </div>
         </div>
 
         <div className='text-right'>
           <div className='text-muted-foreground text-[11px]'>
-            {t('Cache Hit')}
+            {t('Token Volume')}
           </div>
-          <div className='text-success mt-0.5 font-mono text-sm font-semibold tabular-nums'>
-            {props.entry.cacheHitPct.toFixed(1)}%
+          <div className='text-foreground mt-0.5 font-mono text-sm font-semibold tabular-nums'>
+            {formatCompactNumber(props.entry.total_tokens, props.locale)}
           </div>
         </div>
       </div>
@@ -210,20 +205,35 @@ export function UserCallLeaderboard(props: UserCallLeaderboardProps) {
   const [sortBy, setSortBy] = useState<CallSortMetric>('calls')
   const [pseudonymOnly, setPseudonymOnly] = useState(false)
 
-  const rows = useMemo(
-    () => getMaskedCallLeaderboard(props.period, sortBy),
-    [props.period, sortBy]
-  )
+  const callersQuery = useQuery({
+    queryKey: ['rankings', 'callers', props.period],
+    queryFn: () => fetchMaskedCallLeaderboard(props.period),
+    enabled: props.entries === undefined,
+    staleTime: 30_000,
+  })
+
+  const rows = useMemo(() => {
+    const source = props.entries ?? callersQuery.data ?? []
+    const cloned = [...source]
+    cloned.sort((a, b) => {
+      if (sortBy === 'tokens') {
+        return b.total_tokens - a.total_tokens
+      }
+      return b.call_count - a.call_count
+    })
+    return cloned
+  }, [callersQuery.data, props.entries, sortBy])
 
   const topThree = rows.slice(0, 3)
   const restRows = rows.slice(3)
-  const maxCallCount = Math.max(1, ...rows.map((r) => r.callCount))
+  const maxCallCount = Math.max(1, ...rows.map((r) => r.call_count))
 
   const sortOptions: { id: CallSortMetric; labelKey: string }[] = [
     { id: 'calls', labelKey: 'By Calls' },
     { id: 'tokens', labelKey: 'By Tokens' },
-    { id: 'cache', labelKey: 'By Cache Hit' },
   ]
+
+  const isLoading = props.entries === undefined && callersQuery.isLoading
 
   return (
     <section
@@ -312,155 +322,177 @@ export function UserCallLeaderboard(props: UserCallLeaderboardProps) {
         </div>
       </div>
 
-      {/* Imperial Top 3 Podium (2nd - 1st - 3rd on Desktop, 1st - 2nd - 3rd on Mobile) */}
-      {topThree.length === 3 && (
+      {isLoading && (
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+          <Skeleton className='h-56 w-full rounded-2xl' />
+          <Skeleton className='h-56 w-full rounded-2xl' />
+          <Skeleton className='h-56 w-full rounded-2xl' />
+        </div>
+      )}
+
+      {!isLoading && rows.length === 0 && (
+        <div className='border-border/70 bg-card/75 flex flex-col items-center justify-center rounded-2xl border border-dashed px-6 py-14 text-center'>
+          <Inbox
+            className='text-muted-foreground mb-2.5 size-8'
+            aria-hidden='true'
+          />
+          <p className='text-foreground text-sm font-semibold'>
+            {t('No API call records in this period yet.')}
+          </p>
+          <p className='text-muted-foreground mt-1 text-xs'>
+            {t(
+              'Real-time desensitized caller rankings update automatically as API requests complete.'
+            )}
+          </p>
+        </div>
+      )}
+
+      {/* Real Top 1..3 Podium */}
+      {!isLoading && topThree.length > 0 && (
         <div className='grid grid-cols-1 items-stretch gap-4 md:grid-cols-3'>
-          <div className='order-2 md:order-1'>
-            <PodiumCallerCard
-              entry={topThree[1]}
-              rank={2}
-              pseudonymOnly={pseudonymOnly}
-              locale={locale}
-            />
-          </div>
-          <div className='order-1 md:order-2'>
-            <PodiumCallerCard
-              entry={topThree[0]}
-              rank={1}
-              pseudonymOnly={pseudonymOnly}
-              locale={locale}
-            />
-          </div>
-          <div className='order-3'>
-            <PodiumCallerCard
-              entry={topThree[2]}
-              rank={3}
-              pseudonymOnly={pseudonymOnly}
-              locale={locale}
-            />
-          </div>
+          {topThree[1] && (
+            <div className='order-2 md:order-1'>
+              <PodiumCallerCard
+                entry={topThree[1]}
+                rank={2}
+                pseudonymOnly={pseudonymOnly}
+                locale={locale}
+              />
+            </div>
+          )}
+          {topThree[0] && (
+            <div className='order-1 md:order-2'>
+              <PodiumCallerCard
+                entry={topThree[0]}
+                rank={1}
+                pseudonymOnly={pseudonymOnly}
+                locale={locale}
+              />
+            </div>
+          )}
+          {topThree[2] && (
+            <div className='order-3'>
+              <PodiumCallerCard
+                entry={topThree[2]}
+                rank={3}
+                pseudonymOnly={pseudonymOnly}
+                locale={locale}
+              />
+            </div>
+          )}
         </div>
       )}
 
       {/* Ranks 4 - 10 Ornate Gilded Scroll Rows */}
-      <div className='border-border/70 bg-card/80 overflow-hidden rounded-2xl border backdrop-blur-xs'>
-        <div className='border-border/60 bg-muted/35 text-muted-foreground hidden grid-cols-12 items-center border-b px-5 py-3 font-mono text-[11px] font-medium tracking-wider uppercase sm:grid'>
-          <div className='col-span-1'>{t('Rank')}</div>
-          <div className='col-span-4'>{t('Masked Caller')}</div>
-          <div className='col-span-3'>{t('Call Intensity')}</div>
-          <div className='col-span-2 text-right'>{t('API Calls')}</div>
-          <div className='col-span-1 text-right'>{t('Token Volume')}</div>
-          <div className='col-span-1 text-right'>{t('Cache Hit')}</div>
-        </div>
+      {!isLoading && rows.length > 0 && (
+        <div className='border-border/70 bg-card/80 overflow-hidden rounded-2xl border backdrop-blur-xs'>
+          {restRows.length > 0 && (
+            <>
+              <div className='border-border/60 bg-muted/35 text-muted-foreground hidden grid-cols-12 items-center border-b px-5 py-3 font-mono text-[11px] font-medium tracking-wider uppercase sm:grid'>
+                <div className='col-span-1'>{t('Rank')}</div>
+                <div className='col-span-4'>{t('Masked Caller')}</div>
+                <div className='col-span-3'>{t('Call Intensity')}</div>
+                <div className='col-span-2 text-right'>{t('API Calls')}</div>
+                <div className='col-span-2 text-right'>{t('Token Volume')}</div>
+              </div>
 
-        <ul className='divide-border/50 divide-y'>
-          {restRows.map((entry, idx) => {
-            const rankNum = idx + 4
-            const rankLabel = String(rankNum).padStart(2, '0')
-            const displayIdentity = pseudonymOnly
-              ? entry.pseudonymCode
-              : entry.maskedName
-            const avatarGlyph = pseudonymOnly
-              ? rankLabel
-              : getMaskedAvatarGlyph(entry.maskedName)
-            const barWidthPct = Math.max(
-              10,
-              Math.round((entry.callCount / maxCallCount) * 100)
-            )
+              <ul className='divide-border/50 divide-y'>
+                {restRows.map((entry, idx) => {
+                  const rankNum = idx + 4
+                  const rankLabel = String(rankNum).padStart(2, '0')
+                  const displayIdentity = pseudonymOnly
+                    ? entry.alias_code
+                    : entry.masked_name
+                  const avatarGlyph = pseudonymOnly
+                    ? rankLabel
+                    : getMaskedAvatarGlyph(entry.masked_name)
+                  const barWidthPct = Math.max(
+                    10,
+                    Math.round((entry.call_count / maxCallCount) * 100)
+                  )
 
-            return (
-              <li
-                key={entry.id}
-                className='hover:bg-primary/5 grid grid-cols-1 gap-2.5 px-4 py-3.5 transition-colors sm:grid-cols-12 sm:items-center sm:px-5'
-              >
-                {/* Rank & Masked Caller */}
-                <div className='flex items-center justify-between sm:col-span-5 sm:justify-start sm:gap-3.5'>
-                  <div className='flex min-w-0 items-center gap-3'>
-                    <span className='border-warning/30 bg-warning/10 text-warning inline-flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums'>
-                      {rankLabel}
-                    </span>
-                    <div
-                      aria-hidden='true'
-                      className='border-border/70 bg-muted/60 text-foreground flex size-8 shrink-0 items-center justify-center rounded-lg border font-serif text-xs font-semibold'
+                  return (
+                    <li
+                      key={`${entry.rank}-${entry.alias_code}`}
+                      className='hover:bg-primary/5 grid grid-cols-1 gap-2.5 px-4 py-3.5 transition-colors sm:grid-cols-12 sm:items-center sm:px-5'
                     >
-                      {avatarGlyph}
-                    </div>
-                    <div className='min-w-0'>
-                      <div className='flex items-center gap-2'>
-                        <span className='text-foreground truncate font-mono text-sm font-semibold'>
-                          {displayIdentity}
-                        </span>
-                        <span className='border-border/70 text-muted-foreground hidden rounded-full border px-2 py-0.5 text-[10px] lg:inline-flex'>
-                          {t(entry.honorificKey)}
+                      <div className='flex items-center justify-between sm:col-span-5 sm:justify-start sm:gap-3.5'>
+                        <div className='flex min-w-0 items-center gap-3'>
+                          <span className='border-warning/30 bg-warning/10 text-warning inline-flex size-7 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums'>
+                            {rankLabel}
+                          </span>
+                          <div
+                            aria-hidden='true'
+                            className='border-border/70 bg-muted/60 text-foreground flex size-8 shrink-0 items-center justify-center rounded-lg border font-serif text-xs font-semibold'
+                          >
+                            {avatarGlyph}
+                          </div>
+                          <div className='min-w-0'>
+                            <span className='text-foreground block truncate font-mono text-sm font-semibold'>
+                              {displayIdentity}
+                            </span>
+                            <span className='text-muted-foreground font-mono text-[11px] tabular-nums'>
+                              {entry.call_share_pct.toFixed(1)}%
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className='text-right sm:hidden'>
+                          <div className='text-warning font-mono text-sm font-bold tabular-nums'>
+                            {formatNumber(entry.call_count, locale)}
+                          </div>
+                          <div className='text-muted-foreground font-mono text-[10px] tabular-nums'>
+                            {formatCompactNumber(entry.total_tokens, locale)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className='hidden pr-4 sm:col-span-3 sm:block'>
+                        <div className='bg-muted/70 h-2 w-full overflow-hidden rounded-full'>
+                          <div
+                            className='h-full rounded-full bg-[linear-gradient(90deg,#e0382d_0%,#f5b841_65%,#ffd866_100%)] transition-all duration-500'
+                            style={{ width: `${barWidthPct}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className='hidden text-right font-mono text-sm font-bold tabular-nums sm:col-span-2 sm:block'>
+                        <span className='text-foreground inline-flex items-center gap-1'>
+                          <Flame
+                            className='text-primary size-3.5'
+                            aria-hidden='true'
+                          />
+                          {formatNumber(entry.call_count, locale)}
                         </span>
                       </div>
-                      <p className='text-muted-foreground truncate text-[11px]'>
-                        {entry.favoriteClient}
-                      </p>
-                    </div>
-                  </div>
 
-                  {/* Mobile Compact Call Metric */}
-                  <div className='text-right sm:hidden'>
-                    <div className='text-warning font-mono text-sm font-bold tabular-nums'>
-                      {formatNumber(entry.callCount, locale)}
-                    </div>
-                    <div className='text-muted-foreground font-mono text-[10px] tabular-nums'>
-                      {formatCompactNumber(entry.totalTokens, locale)} ·{' '}
-                      {entry.cacheHitPct.toFixed(1)}%
-                    </div>
-                  </div>
-                </div>
+                      <div className='text-muted-foreground hidden text-right font-mono text-xs font-medium tabular-nums sm:col-span-2 sm:block'>
+                        {formatCompactNumber(entry.total_tokens, locale)}
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </>
+          )}
 
-                {/* Proportional Vermilion-Gold Progress Bar */}
-                <div className='hidden pr-4 sm:col-span-3 sm:block'>
-                  <div className='bg-muted/70 h-2 w-full overflow-hidden rounded-full'>
-                    <div
-                      className='h-full rounded-full bg-[linear-gradient(90deg,#e0382d_0%,#f5b841_65%,#ffd866_100%)] transition-all duration-500'
-                      style={{ width: `${barWidthPct}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* Desktop Numeric Columns */}
-                <div className='hidden text-right font-mono text-sm font-bold tabular-nums sm:col-span-2 sm:block'>
-                  <span className='text-foreground inline-flex items-center gap-1'>
-                    <Flame
-                      className='text-primary size-3.5'
-                      aria-hidden='true'
-                    />
-                    {formatNumber(entry.callCount, locale)}
-                  </span>
-                </div>
-
-                <div className='text-muted-foreground hidden text-right font-mono text-xs font-medium tabular-nums sm:col-span-1 sm:block'>
-                  {formatCompactNumber(entry.totalTokens, locale)}
-                </div>
-
-                <div className='text-success hidden text-right font-mono text-xs font-semibold tabular-nums sm:col-span-1 sm:block'>
-                  {entry.cacheHitPct.toFixed(1)}%
-                </div>
-              </li>
-            )
-          })}
-        </ul>
-
-        {/* Bottom Privacy Guarantee Footer */}
-        <div className='border-border/50 bg-muted/20 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-5 py-2.5 text-[11px]'>
-          <span className='inline-flex items-center gap-1.5'>
-            <Sparkles className='text-warning size-3' aria-hidden='true' />
-            <span>
-              {t(
-                'Privacy Rule: 1-char names show ✦***, 2-3 char names show X***, 4+ char names show X***Y.'
-              )}
+          {/* Bottom Server-Side Privacy Guarantee Footer */}
+          <div className='border-border/50 bg-muted/20 text-muted-foreground flex flex-wrap items-center justify-between gap-2 border-t px-5 py-2.5 text-[11px]'>
+            <span className='inline-flex items-center gap-1.5'>
+              <Sparkles className='text-warning size-3' aria-hidden='true' />
+              <span>
+                {t(
+                  'Privacy Rule: 1-char names show ✦***, 2-3 char names show X***, 4+ char names show X***Y.'
+                )}
+              </span>
             </span>
-          </span>
-          <span className='inline-flex items-center gap-1 font-mono'>
-            <Zap className='text-primary size-3' aria-hidden='true' />
-            <span>ZERO RAW HANDLE IN DOM</span>
-          </span>
+            <span className='inline-flex items-center gap-1 font-mono'>
+              <Zap className='text-primary size-3' aria-hidden='true' />
+              <span>SERVER-SIDE MASKED · LIVE DB</span>
+            </span>
+          </div>
         </div>
-      </div>
+      )}
     </section>
   )
 }

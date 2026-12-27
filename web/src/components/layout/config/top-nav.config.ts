@@ -29,11 +29,6 @@ import type { TopNavLink } from '../types'
  */
 export const defaultTopNavLinks: TopNavLink[] = [
   {
-    title: 'Spring Lucky Draw',
-    href: '/lucky-draw',
-    isActive: false,
-  },
-  {
     title: 'Call Leaderboard',
     href: '/leaderboard',
     isActive: false,

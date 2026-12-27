@@ -23,7 +23,6 @@ import {
   BookOpen,
   Crown,
   Feather,
-  Flame,
   Flower2,
   Sparkles,
 } from 'lucide-react'
@@ -158,14 +157,6 @@ export function Hero(props: HeroProps) {
                 </Button>
                 <Button
                   variant='outline'
-                  className='border-warning/45 bg-primary/10 text-warning hover:bg-primary/18 h-11 rounded-lg px-5 text-sm font-medium'
-                  render={<Link to='/lucky-draw' />}
-                >
-                  <Flame className='text-primary mr-1.5 size-4' aria-hidden='true' />
-                  <span>{t('Spring Lucky Draw')}</span>
-                </Button>
-                <Button
-                  variant='outline'
                   className='border-primary/40 bg-card/70 hover:border-warning/50 hover:bg-primary/10 h-11 rounded-lg px-5 text-sm font-medium'
                   render={<Link to='/leaderboard' />}
                 >
@@ -189,14 +180,6 @@ export function Hero(props: HeroProps) {
                   render={<Link to='/pricing' />}
                 >
                   {t('View Pricing')}
-                </Button>
-                <Button
-                  variant='outline'
-                  className='border-warning/45 bg-primary/10 text-warning hover:bg-primary/18 h-11 rounded-lg px-5 text-sm font-medium'
-                  render={<Link to='/lucky-draw' />}
-                >
-                  <Flame className='text-primary mr-1.5 size-4' aria-hidden='true' />
-                  <span>{t('Spring Lucky Draw')}</span>
                 </Button>
                 <Button
                   variant='outline'

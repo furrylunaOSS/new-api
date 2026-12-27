@@ -18,8 +18,8 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { createFileRoute } from '@tanstack/react-router'
 
-import { LuckyDrawPreview } from '@/features/lucky-draw'
+import { LuckyDrawPage } from '@/features/lucky-draw'
 
-export const Route = createFileRoute('/lucky-draw/')({
-  component: LuckyDrawPreview,
+export const Route = createFileRoute('/_authenticated/lucky-draw/')({
+  component: LuckyDrawPage,
 })

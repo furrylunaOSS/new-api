@@ -21,6 +21,7 @@ import {
   Box,
   ClipboardList,
   CreditCard,
+  Dices,
   FileText,
   FlaskConical,
   Key,
@@ -116,6 +117,11 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             title: t('Wallet'),
             url: '/wallet',
             icon: Wallet,
+          },
+          {
+            title: t('Spring Lucky Draw'),
+            url: '/lucky-draw',
+            icon: Dices,
           },
           {
             title: t('Profile'),
