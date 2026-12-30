@@ -102,6 +102,9 @@ var accessTokenRouteRules = map[string]accessTokenRouteRule{
 	"POST /api/user/2fa/backup_codes":              accessTokenScopeRule("account_security:write"),
 	"GET /api/user/checkin":                        accessTokenScopeRule("wallet:read"),
 	"POST /api/user/checkin":                       accessTokenScopeRule("wallet:write"),
+	"POST /api/user/checkin/makeup":                accessTokenScopeRule("wallet:write"),
+	"GET /api/user/empty-reply/status":             accessTokenScopeRule("usage:read"),
+	"POST /api/user/empty-reply/compensate":        accessTokenScopeRule("wallet:write"),
 	"GET /api/user/oauth/bindings":                 accessTokenScopeRule("account_security:read"),
 	"DELETE /api/user/oauth/bindings/:provider_id": accessTokenScopeRule("account_security:write"),
 
@@ -248,6 +251,8 @@ var accessTokenRouteRules = map[string]accessTokenRouteRule{
 	"GET /api/log/self/search":                  accessTokenScopeRule("usage:read"),
 	"GET /api/log/export":                       accessTokenScopeRule("log:read"),
 	"GET /api/log/self/export":                  accessTokenScopeRule("usage:read"),
+	"GET /api/log/compensate-empty/preview":     accessTokenScopeRule("log:read"),
+	"POST /api/log/compensate-empty":            accessTokenScopeRule("log:read"),
 	"GET /api/data/":                            accessTokenScopeRule("log:read"),
 	"GET /api/data/perf-metrics/summary":        accessTokenScopeRule("log:read"),
 	"GET /api/data/users":                       accessTokenScopeRule("log:read"),

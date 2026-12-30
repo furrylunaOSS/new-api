@@ -305,3 +305,13 @@ export async function performCheckin(
   const res = await api.post(url)
   return res.data
 }
+
+/**
+ * Spend 1 makeup check-in card to fill a missed date in the current month
+ */
+export async function performMakeupCheckin(
+  date: string
+): Promise<ApiResponse<CheckinResponse>> {
+  const res = await api.post('/api/user/checkin/makeup', { date })
+  return res.data
+}

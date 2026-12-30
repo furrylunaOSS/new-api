@@ -18,7 +18,14 @@ For commercial licensing, please contact support@quantumnous.com
 */
 import { CherryStudio } from '@lobehub/icons'
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, BookOpen, Feather, Sparkles } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  Crown,
+  Feather,
+  Flower2,
+  Sparkles,
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
@@ -91,14 +98,20 @@ export function Hero(props: HeroProps) {
         {/* Left Column: Editorial Manifesto & Client Ecosystem */}
         <div className='flex flex-col items-start text-left lg:col-span-6'>
           <div
-            className='landing-animate-fade-up border-primary/30 bg-primary/8 text-primary mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0'
+            className='landing-animate-fade-up border-warning/40 bg-primary/12 text-warning mb-5 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wider uppercase opacity-0'
             style={{ animationDelay: '0ms' }}
           >
+            <Flower2
+              className='spring-ornament text-primary size-3.5 shrink-0'
+              aria-hidden='true'
+            />
             <span className='relative flex size-1.5'>
-              <span className='bg-success absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
-              <span className='bg-success relative inline-flex size-1.5 rounded-full' />
+              <span className='bg-warning absolute inline-flex h-full w-full animate-ping rounded-full opacity-75' />
+              <span className='bg-warning relative inline-flex size-1.5 rounded-full' />
             </span>
-            <span>{t('Interactive Fiction & Multi-Model Gateway')}</span>
+            <span>
+              {t('Crimson Spring Edition · Interactive Fiction & Multi-Model Gateway')}
+            </span>
           </div>
 
           <h1
@@ -107,7 +120,7 @@ export function Hero(props: HeroProps) {
           >
             {t('Steady, Low-Latency, Expressive —')}
             <br />
-            <span className='from-primary via-primary to-chart-2 bg-linear-to-r bg-clip-text text-transparent'>
+            <span className='from-primary via-warning to-chart-4 bg-linear-to-r bg-clip-text text-transparent'>
               {t('Keep Every Scene Unbroken and In Character.')}
             </span>
           </h1>
@@ -142,6 +155,14 @@ export function Hero(props: HeroProps) {
                   <Feather className='mr-1.5 size-4' aria-hidden='true' />
                   {t('Online Playground')}
                 </Button>
+                <Button
+                  variant='outline'
+                  className='border-primary/40 bg-card/70 hover:border-warning/50 hover:bg-primary/10 h-11 rounded-lg px-5 text-sm font-medium'
+                  render={<Link to='/leaderboard' />}
+                >
+                  <Crown className='text-warning mr-1.5 size-4' aria-hidden='true' />
+                  <span>{t('Call Leaderboard')}</span>
+                </Button>
                 {renderDocsButton()}
               </>
             ) : (
@@ -159,6 +180,14 @@ export function Hero(props: HeroProps) {
                   render={<Link to='/pricing' />}
                 >
                   {t('View Pricing')}
+                </Button>
+                <Button
+                  variant='outline'
+                  className='border-primary/40 bg-card/70 hover:border-warning/50 hover:bg-primary/10 h-11 rounded-lg px-5 text-sm font-medium'
+                  render={<Link to='/leaderboard' />}
+                >
+                  <Crown className='text-warning mr-1.5 size-4' aria-hidden='true' />
+                  <span>{t('Call Leaderboard')}</span>
                 </Button>
                 {renderDocsButton()}
               </>

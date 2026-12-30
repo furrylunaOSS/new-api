@@ -16,6 +16,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
+import { Flower2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/lib/utils'
@@ -44,8 +45,12 @@ export function RankingsHero(props: RankingsHeroProps) {
   return (
     <section className='space-y-5'>
       <div className='space-y-2'>
-        <p className='text-primary font-mono text-xs font-medium tracking-[0.16em] uppercase'>
-          LIVE TELEMETRY // RANKINGS
+        <p className='text-warning inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.16em] uppercase'>
+          <Flower2
+            className='spring-ornament text-primary size-3.5'
+            aria-hidden='true'
+          />
+          <span>CRIMSON SPRING // RANKINGS</span>
         </p>
         <h1 className='font-editorial text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.18] font-semibold tracking-tight'>
           {t('Rankings')}

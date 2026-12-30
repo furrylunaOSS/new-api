@@ -26,6 +26,11 @@ For commercial licensing, please contact support@quantumnous.com
 export const THEME_PRESETS = [
   {
     value: 'default',
+    name: 'Crimson Spring',
+    swatches: ['oklch(0.635 0.212 28)', 'oklch(0.838 0.148 82)'],
+  },
+  {
+    value: 'zmeowo-velvet',
     name: 'Zmeowo Velvet',
     swatches: ['oklch(0.792 0.096 76)', 'oklch(0.672 0.152 10)'],
   },

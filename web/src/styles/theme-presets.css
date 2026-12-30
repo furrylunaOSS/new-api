@@ -430,8 +430,8 @@ For commercial licensing, please contact support@quantumnous.com
 [data-theme-preset]:not([data-theme-preset='default']):not(
   [data-theme-preset='anthropic']
 ):not([data-theme-preset='simple-large']):not(
-  [data-theme-preset='zmeowo-obsidian']
-) {
+  [data-theme-preset='zmeowo-velvet']
+):not([data-theme-preset='zmeowo-obsidian']) {
   --card: color-mix(in oklch, var(--primary) 3%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 5%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 7%, var(--background));
@@ -457,8 +457,8 @@ For commercial licensing, please contact support@quantumnous.com
   [data-theme-preset]:not([data-theme-preset='default']):not(
     [data-theme-preset='anthropic']
   ):not([data-theme-preset='simple-large']):not(
-    [data-theme-preset='zmeowo-obsidian']
-  ) {
+    [data-theme-preset='zmeowo-velvet']
+  ):not([data-theme-preset='zmeowo-obsidian']) {
   --card: color-mix(in oklch, var(--primary) 8%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 12%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 12%, var(--background));
@@ -473,6 +473,97 @@ For commercial licensing, please contact support@quantumnous.com
   --sidebar: color-mix(in oklch, var(--primary) 5%, var(--background));
   --sidebar-accent: color-mix(in oklch, var(--primary) 18%, var(--background));
   --sidebar-border: color-mix(in oklch, var(--primary) 22%, var(--background));
+}
+
+/* ── Zmeowo Velvet (暗夜丝绒: Ivory Parchment × Nocturne Velvet) ──────── */
+[data-theme-preset='zmeowo-velvet'] {
+  --background: oklch(0.958 0.013 82);
+  --foreground: oklch(0.195 0.015 36);
+  --card: oklch(0.984 0.007 82);
+  --card-foreground: oklch(0.195 0.015 36);
+  --popover: oklch(0.988 0.006 82);
+  --popover-foreground: oklch(0.195 0.015 36);
+  --primary: oklch(0.515 0.098 66);
+  --primary-foreground: oklch(0.985 0.006 82);
+  --secondary: oklch(0.924 0.016 78);
+  --secondary-foreground: oklch(0.285 0.024 45);
+  --muted: oklch(0.934 0.014 80);
+  --muted-foreground: oklch(0.465 0.018 46);
+  --accent: color-mix(in oklch, var(--primary) 12%, var(--background));
+  --accent-foreground: oklch(0.195 0.015 36);
+  --destructive: oklch(0.535 0.195 22);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.535 0.118 164);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.665 0.145 72);
+  --warning-foreground: oklch(0.195 0.015 36);
+  --info: oklch(0.515 0.098 66);
+  --info-foreground: oklch(0.985 0.006 82);
+  --neutral: oklch(0.56 0.015 55);
+  --neutral-foreground: oklch(0.195 0.015 36);
+  --border: oklch(0.195 0.015 36 / 11%);
+  --input: oklch(0.195 0.015 36 / 16%);
+  --ring: oklch(0.515 0.098 66);
+  --chart-1: oklch(0.515 0.098 66);
+  --chart-2: oklch(0.505 0.168 14);
+  --chart-3: oklch(0.535 0.118 164);
+  --chart-4: oklch(0.625 0.115 42);
+  --chart-5: oklch(0.555 0.085 285);
+  --sidebar: oklch(0.944 0.015 80);
+  --sidebar-foreground: oklch(0.215 0.015 36);
+  --sidebar-primary: oklch(0.515 0.098 66);
+  --sidebar-primary-foreground: oklch(0.985 0.006 82);
+  --sidebar-accent: color-mix(in oklch, var(--primary) 12%, var(--background));
+  --sidebar-accent-foreground: oklch(0.385 0.075 62);
+  --sidebar-border: oklch(0.195 0.015 36 / 10%);
+  --sidebar-ring: oklch(0.515 0.098 66);
+  --skeleton-base: oklch(0.925 0.014 80);
+  --skeleton-highlight: oklch(0.968 0.009 82);
+  --radius: 0.75rem;
+}
+.dark [data-theme-preset='zmeowo-velvet'] {
+  --background: oklch(0.142 0.016 296);
+  --foreground: oklch(0.952 0.014 80);
+  --card: oklch(0.184 0.02 296);
+  --card-foreground: oklch(0.952 0.014 80);
+  --popover: oklch(0.212 0.022 296);
+  --popover-foreground: oklch(0.952 0.014 80);
+  --primary: oklch(0.792 0.096 76);
+  --primary-foreground: oklch(0.162 0.018 296);
+  --secondary: oklch(0.236 0.022 296);
+  --secondary-foreground: oklch(0.92 0.025 78);
+  --muted: oklch(0.218 0.018 296);
+  --muted-foreground: oklch(0.748 0.016 68);
+  --accent: color-mix(in oklch, var(--primary) 16%, var(--background));
+  --accent-foreground: oklch(0.968 0.014 80);
+  --destructive: oklch(0.685 0.185 20);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.768 0.132 166);
+  --success-foreground: oklch(0.155 0.018 296);
+  --warning: oklch(0.792 0.142 74);
+  --warning-foreground: oklch(0.155 0.018 296);
+  --info: oklch(0.792 0.096 76);
+  --info-foreground: oklch(0.155 0.018 296);
+  --neutral: oklch(0.748 0.016 68);
+  --neutral-foreground: oklch(0.155 0.018 296);
+  --border: oklch(0.94 0.02 78 / 10.5%);
+  --input: oklch(0.94 0.02 78 / 16.5%);
+  --ring: oklch(0.792 0.096 76);
+  --chart-1: oklch(0.792 0.096 76);
+  --chart-2: oklch(0.672 0.152 10);
+  --chart-3: oklch(0.768 0.132 166);
+  --chart-4: oklch(0.745 0.118 45);
+  --chart-5: oklch(0.725 0.105 298);
+  --sidebar: oklch(0.128 0.015 296);
+  --sidebar-foreground: oklch(0.938 0.014 80);
+  --sidebar-primary: oklch(0.792 0.096 76);
+  --sidebar-primary-foreground: oklch(0.162 0.018 296);
+  --sidebar-accent: color-mix(in oklch, var(--primary) 16%, var(--background));
+  --sidebar-accent-foreground: oklch(0.92 0.045 78);
+  --sidebar-border: oklch(0.94 0.02 78 / 10%);
+  --sidebar-ring: oklch(0.792 0.096 76);
+  --skeleton-base: oklch(0.235 0.02 296);
+  --skeleton-highlight: oklch(0.325 0.024 296);
 }
 
 /* ── Zmeowo Obsidian (深空黑曜: Coral Orange × Signal Emerald) ────────── */

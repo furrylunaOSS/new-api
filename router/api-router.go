@@ -43,6 +43,8 @@ func SetApiRouter(router *gin.Engine) {
 			perfMetricsRoute.GET("", controller.GetPerfMetrics)
 		}
 		apiRouter.GET("/rankings", middleware.HeaderNavModuleAuth("rankings"), controller.GetRankings)
+		apiRouter.GET("/rankings/callers", middleware.DisableCache(), controller.GetCallLeaderboard)
+		apiRouter.GET("/rankings/daily-rebate", middleware.DisableCache(), controller.GetDailyRebateSummary)
 		apiRouter.GET("/verification", middleware.EmailVerificationRateLimit(), middleware.TurnstileCheck(), controller.SendEmailVerification)
 		apiRouter.GET("/reset_password", middleware.CriticalRateLimit(), middleware.TurnstileCheck(), controller.SendPasswordResetEmail)
 		apiRouter.POST("/user/reset", middleware.CriticalRateLimit(), anonymousRequestBodyLimit, controller.ResetPassword)
@@ -144,6 +146,11 @@ func SetApiRouter(router *gin.Engine) {
 				// Check-in routes
 				selfRoute.GET("/checkin", controller.GetCheckinStatus)
 				selfRoute.POST("/checkin", middleware.TurnstileCheck(), controller.DoCheckin)
+				selfRoute.POST("/checkin/makeup", middleware.CriticalRateLimit(), middleware.UserCriticalRateLimit("checkin-makeup"), middleware.DisableCache(), controller.DoMakeupCheckin)
+
+				// Self-service empty-reply quota compensation routes
+				selfRoute.GET("/empty-reply/status", controller.GetUserEmptyReplyStatus)
+				selfRoute.POST("/empty-reply/compensate", middleware.CriticalRateLimit(), middleware.UserCriticalRateLimit("empty-reply-compensate"), middleware.DisableCache(), controller.CompensateUserEmptyReplies)
 
 				// Custom OAuth bindings
 				selfRoute.GET("/oauth/bindings", controller.GetUserOAuthBindings)
@@ -339,6 +346,8 @@ func SetApiRouter(router *gin.Engine) {
 		logRoute.GET("/export", middleware.AdminAuth(), controller.ExportAllLogs)
 		logRoute.GET("/self/export", middleware.UserAuth(), controller.ExportUserLogs)
 		logRoute.GET("/self/search", middleware.UserAuth(), middleware.SearchRateLimit(), controller.SearchUserLogs)
+		logRoute.GET("/compensate-empty/preview", middleware.AdminAuth(), controller.PreviewEmptyReplyCompensation)
+		logRoute.POST("/compensate-empty", middleware.AdminAuth(), controller.CompensateEmptyReplies)
 
 		systemTaskRoute := apiRouter.Group("/system-task")
 		systemTaskRoute.Use(middleware.RootAuth())

@@ -17,6 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import {
   CalendarDays,
   ChevronDown,
@@ -24,6 +25,7 @@ import {
   ChevronRight,
   ChevronUp,
   Sparkles,
+  Ticket,
 } from 'lucide-react'
 import { useEffect, useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -47,7 +49,11 @@ import { handleServerError } from '@/lib/handle-server-error'
 import { createServerError } from '@/lib/server-error-message'
 import { cn } from '@/lib/utils'
 
-import { getCheckinStatus, performCheckin } from '../api'
+import {
+  getCheckinStatus,
+  performCheckin,
+  performMakeupCheckin,
+} from '../api'
 import type { CheckinRecord } from '../types'
 
 interface CheckinCalendarCardProps {
@@ -67,6 +73,9 @@ export function CheckinCalendarCard({
     return new Date(now.getFullYear(), now.getMonth(), 1)
   })
   const [checkinLoading, setCheckinLoading] = useState(false)
+  const [makeupDateLoading, setMakeupDateLoading] = useState<string | null>(
+    null
+  )
   const [turnstileModalVisible, setTurnstileModalVisible] = useState(false)
   const [turnstileWidgetKey, setTurnstileWidgetKey] = useState(0)
   const [initialLoaded, setInitialLoaded] = useState(false)
@@ -119,6 +128,55 @@ export function CheckinCalendarCard({
     const d = new Date()
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   }, [])
+  const todayMonthStr = todayString.slice(0, 7)
+  const makeupCards = Math.max(0, Number(checkinData?.stats?.makeup_cards ?? 0))
+  const makeupProgressQuota = Math.max(
+    0,
+    Number(checkinData?.stats?.makeup_topup_progress_quota ?? 0)
+  )
+  const makeupThresholdQuota = Math.max(
+    1,
+    Number(checkinData?.stats?.makeup_topup_threshold_quota ?? 2_500_000)
+  )
+
+  const handleMakeupCheckin = useCallback(
+    async (targetDate: string) => {
+      if (makeupDateLoading || checkinLoading) {
+        return
+      }
+      if (makeupCards <= 0) {
+        toast.error(
+          t(
+            'No makeup cards available. Every ¥5 cumulative paid recharge grants 1 makeup card.'
+          )
+        )
+        return
+      }
+      setMakeupDateLoading(targetDate)
+      try {
+        const res = await performMakeupCheckin(targetDate)
+        if (res.success && res.data) {
+          toast.success(
+            t(
+              'Makeup check-in succeeded ({{date}}), received +{{amount}}',
+              {
+                date: targetDate,
+                amount: formatQuotaWithCurrency(res.data.quota_awarded),
+              }
+            )
+          )
+          await refetch()
+        } else {
+          handleServerError(res, t('Makeup check-in failed'))
+        }
+      } catch (err) {
+        handleServerError(err, t('Makeup check-in failed'))
+      } finally {
+        setMakeupDateLoading(null)
+      }
+    },
+    [checkinLoading, makeupCards, makeupDateLoading, refetch, t]
+  )
 
   const checkedToday = checkinData?.stats?.checked_in_today === true
   const todayAward = checkinRecordsMap[todayString]
@@ -370,6 +428,33 @@ export function CheckinCalendarCard({
               </div>
             </div>
 
+            {/* Makeup Card Balance & Cumulative ¥5 Recharge Progress */}
+            <div className='bg-warning/8 border-border/60 flex flex-col justify-between gap-2 border-b px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:px-6'>
+              <div className='flex flex-wrap items-center gap-2'>
+                <span className='border-warning/40 bg-warning/16 text-warning inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-semibold'>
+                  <Ticket className='size-3.5' aria-hidden='true' />
+                  <span>
+                    {t('Makeup Cards')}: {makeupCards}
+                  </span>
+                </span>
+                <span className='text-muted-foreground'>
+                  {t(
+                    'Every ¥5 cumulative paid recharge grants 1 makeup card (progress: {{current}} / {{target}})',
+                    {
+                      current: formatQuotaWithCurrency(makeupProgressQuota),
+                      target: formatQuotaWithCurrency(makeupThresholdQuota),
+                    }
+                  )}
+                </span>
+              </div>
+              <Link
+                to='/wallet'
+                className='text-primary hover:underline shrink-0 font-medium'
+              >
+                {t('Go to Recharge')} →
+              </Link>
+            </div>
+
             {/* Calendar */}
             <div className='p-4 sm:p-6'>
               <div className='space-y-3 sm:space-y-4'>
@@ -421,22 +506,47 @@ export function CheckinCalendarCard({
                     const quotaAwarded = checkinRecordsMap[dateStr]
                     const isCheckedIn = quotaAwarded !== undefined
                     const dayNum = dayObj.date.getDate()
+                    const canMakeUp =
+                      dayObj.isCurrentMonth &&
+                      !isCheckedIn &&
+                      dateStr < todayString &&
+                      currentMonthStr === todayMonthStr
+                    const isMakingUpThisDay = makeupDateLoading === dateStr
 
                     const dayButton = (
                       <Button
                         key={dateStr}
                         variant={isToday ? 'default' : 'ghost'}
-                        disabled={!dayObj.isCurrentMonth}
+                        disabled={
+                          !dayObj.isCurrentMonth ||
+                          Boolean(makeupDateLoading)
+                        }
+                        onClick={
+                          canMakeUp
+                            ? () => {
+                                void handleMakeupCheckin(dateStr)
+                              }
+                            : undefined
+                        }
                         className={cn(
                           'relative flex h-9 w-full flex-col items-center justify-center rounded-lg px-0 text-xs font-medium sm:h-10 sm:text-sm',
                           !dayObj.isCurrentMonth &&
                             'text-muted-foreground/40 cursor-default',
-                          !isToday && isCheckedIn && 'font-semibold'
+                          !isToday && isCheckedIn && 'font-semibold',
+                          canMakeUp &&
+                            'border-warning/45 hover:bg-warning/15 cursor-pointer border border-dashed'
                         )}
                       >
-                        <span className='tabular-nums'>{dayNum}</span>
+                        <span className='tabular-nums'>
+                          {isMakingUpThisDay ? '…' : dayNum}
+                        </span>
                         {isCheckedIn && !isToday && (
                           <span className='bg-success absolute bottom-0.5 size-1 rounded-full sm:bottom-1' />
+                        )}
+                        {canMakeUp && !isMakingUpThisDay && (
+                          <span className='text-warning absolute bottom-0.5 text-[9px] leading-none font-semibold'>
+                            {t('Make up')}
+                          </span>
                         )}
                       </Button>
                     )

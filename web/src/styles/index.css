@@ -765,14 +765,114 @@ For commercial licensing, please contact support@quantumnous.com
   background:
     radial-gradient(
       ellipse 62% 52% at 82% 14%,
-      color-mix(in oklch, var(--chart-2) 16%, transparent) 0%,
+      color-mix(in oklch, var(--primary) 17%, transparent) 0%,
       transparent 68%
     ),
     radial-gradient(
-      ellipse 52% 46% at 14% 82%,
-      color-mix(in oklch, var(--primary) 14%, transparent) 0%,
+      ellipse 56% 48% at 14% 82%,
+      color-mix(in oklch, var(--chart-2) 16%, transparent) 0%,
       transparent 66%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 50% 6%,
+      color-mix(in oklch, var(--chart-3) 12%, transparent) 0%,
+      transparent 70%
     );
+}
+
+/* ── Spring Festival & Imperial Gilded Surface Utilities ── */
+.spring-brocade-ribbon {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklch, var(--primary) 82%, transparent) 0px,
+    color-mix(in oklch, var(--primary) 82%, transparent) 10px,
+    color-mix(in oklch, var(--warning) 85%, transparent) 10px,
+    color-mix(in oklch, var(--warning) 85%, transparent) 14px,
+    transparent 14px,
+    transparent 20px
+  );
+}
+
+@keyframes spring-lantern-pendulum {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.spring-lantern-sway {
+  animation: spring-lantern-pendulum 3.6s ease-in-out infinite;
+}
+
+.spring-lantern-sway-delayed {
+  animation: spring-lantern-pendulum 4.2s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spring-lantern-sway,
+  .spring-lantern-sway-delayed {
+    animation: none !important;
+  }
+}
+
+/* ── Astral Arcana Gacha & Holographic Card Utilities ── */
+@keyframes arcana-spin-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arcana-spin-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes arcana-foil-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+.arcana-ring-cw {
+  animation: arcana-spin-cw 46s linear infinite;
+  transform-origin: center;
+}
+
+.arcana-ring-cw-fast {
+  animation: arcana-spin-cw 5.5s linear infinite;
+  transform-origin: center;
+}
+
+.arcana-ring-ccw {
+  animation: arcana-spin-ccw 34s linear infinite;
+  transform-origin: center;
+}
+
+.arcana-ring-ccw-fast {
+  animation: arcana-spin-ccw 4.2s linear infinite;
+  transform-origin: center;
+}
+
+.arcana-foil-sweep {
+  animation: arcana-foil-sheen 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcana-ring-cw,
+  .arcana-ring-cw-fast,
+  .arcana-ring-ccw,
+  .arcana-ring-ccw-fast,
+  .arcana-foil-sweep {
+    animation: none !important;
+  }
 }
 
 .zmeowo-ticket-cut {
@@ -800,11 +900,17 @@ For commercial licensing, please contact support@quantumnous.com
   right: -22px;
 }
 
-/* Discreet Mode (隐蔽模式): blurs literary manuscripts & live conversation streams */
+/* Discreet Mode (隐蔽模式): blurs literary manuscripts & live conversation streams, and hides festive ornaments */
 body[data-zmeowo-discreet='true'] .zmeowo-sensitive,
 body[data-zmeowo-discreet='true'] [data-slot='conversation'] {
   filter: blur(8px);
   transition: filter 220ms ease;
+}
+
+body[data-zmeowo-discreet='true'] .spring-ornament {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 body[data-zmeowo-discreet='true'] .zmeowo-sensitive:focus-within,
