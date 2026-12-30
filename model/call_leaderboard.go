@@ -127,7 +127,7 @@ func queryTopCallersInWindow(startUnix int64, endUnix int64, limit int) ([]calle
 	}
 	tx := LOG_DB.Model(&Log{}).
 		Select("user_id, MAX(username) AS max_username, COUNT(*) AS call_count, COALESCE(SUM(prompt_tokens + completion_tokens), 0) AS total_tokens").
-		Where("type = ? AND user_id > 0 AND created_at >= ? AND (quota > 0 OR prompt_tokens > 0 OR completion_tokens > 0)", LogTypeConsume, startUnix)
+		Where("type = ? AND user_id > 0 AND created_at >= ? AND (quota > 0 OR prompt_tokens > 0 OR completion_tokens > 0) AND NOT EXISTS (SELECT 1 FROM empty_reply_refunds r WHERE r.log_id = logs.id)", LogTypeConsume, startUnix)
 	if endUnix > 0 {
 		tx = tx.Where("created_at < ?", endUnix)
 	}

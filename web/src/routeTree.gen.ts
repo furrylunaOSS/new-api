@@ -39,6 +39,7 @@ import { Route as AuthenticatedChannelsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedChatChatIdRouteImport } from './routes/_authenticated/chat/$chatId'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard/index'
 import { Route as AuthenticatedDashboardSectionRouteImport } from './routes/_authenticated/dashboard/$section'
+import { Route as AuthenticatedEmptyReplyCompensationIndexRouteImport } from './routes/_authenticated/empty-reply-compensation/index'
 import { Route as AuthenticatedErrorsErrorRouteImport } from './routes/_authenticated/errors/$error'
 import { Route as AuthenticatedKeysIndexRouteImport } from './routes/_authenticated/keys/index'
 import { Route as AuthenticatedLuckyDrawIndexRouteImport } from './routes/_authenticated/lucky-draw/index'
@@ -227,6 +228,12 @@ const AuthenticatedDashboardSectionRoute =
   AuthenticatedDashboardSectionRouteImport.update({
     id: '/dashboard/$section',
     path: '/dashboard/$section',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEmptyReplyCompensationIndexRoute =
+  AuthenticatedEmptyReplyCompensationIndexRouteImport.update({
+    id: '/empty-reply-compensation/',
+    path: '/empty-reply-compensation/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedErrorsErrorRoute =
@@ -482,6 +489,7 @@ export interface FileRoutesByFullPath {
   '/usage-logs/audit': typeof AuthenticatedUsageLogsAuditRoute
   '/channels/': typeof AuthenticatedChannelsIndexRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/empty-reply-compensation/': typeof AuthenticatedEmptyReplyCompensationIndexRoute
   '/keys/': typeof AuthenticatedKeysIndexRoute
   '/lucky-draw/': typeof AuthenticatedLuckyDrawIndexRoute
   '/models/': typeof AuthenticatedModelsIndexRoute
@@ -548,6 +556,7 @@ export interface FileRoutesByTo {
   '/usage-logs/audit': typeof AuthenticatedUsageLogsAuditRoute
   '/channels': typeof AuthenticatedChannelsIndexRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/empty-reply-compensation': typeof AuthenticatedEmptyReplyCompensationIndexRoute
   '/keys': typeof AuthenticatedKeysIndexRoute
   '/lucky-draw': typeof AuthenticatedLuckyDrawIndexRoute
   '/models': typeof AuthenticatedModelsIndexRoute
@@ -618,6 +627,7 @@ export interface FileRoutesById {
   '/_authenticated/usage-logs/audit': typeof AuthenticatedUsageLogsAuditRoute
   '/_authenticated/channels/': typeof AuthenticatedChannelsIndexRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/_authenticated/empty-reply-compensation/': typeof AuthenticatedEmptyReplyCompensationIndexRoute
   '/_authenticated/keys/': typeof AuthenticatedKeysIndexRoute
   '/_authenticated/lucky-draw/': typeof AuthenticatedLuckyDrawIndexRoute
   '/_authenticated/models/': typeof AuthenticatedModelsIndexRoute
@@ -687,6 +697,7 @@ export interface FileRouteTypes {
     | '/usage-logs/audit'
     | '/channels/'
     | '/dashboard/'
+    | '/empty-reply-compensation/'
     | '/keys/'
     | '/lucky-draw/'
     | '/models/'
@@ -753,6 +764,7 @@ export interface FileRouteTypes {
     | '/usage-logs/audit'
     | '/channels'
     | '/dashboard'
+    | '/empty-reply-compensation'
     | '/keys'
     | '/lucky-draw'
     | '/models'
@@ -822,6 +834,7 @@ export interface FileRouteTypes {
     | '/_authenticated/usage-logs/audit'
     | '/_authenticated/channels/'
     | '/_authenticated/dashboard/'
+    | '/_authenticated/empty-reply-compensation/'
     | '/_authenticated/keys/'
     | '/_authenticated/lucky-draw/'
     | '/_authenticated/models/'
@@ -1087,6 +1100,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard/$section'
       fullPath: '/dashboard/$section'
       preLoaderRoute: typeof AuthenticatedDashboardSectionRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/empty-reply-compensation/': {
+      id: '/_authenticated/empty-reply-compensation/'
+      path: '/empty-reply-compensation'
+      fullPath: '/empty-reply-compensation/'
+      preLoaderRoute: typeof AuthenticatedEmptyReplyCompensationIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/errors/$error': {
@@ -1451,6 +1471,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedUsageLogsAuditRoute: typeof AuthenticatedUsageLogsAuditRoute
   AuthenticatedChannelsIndexRoute: typeof AuthenticatedChannelsIndexRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
+  AuthenticatedEmptyReplyCompensationIndexRoute: typeof AuthenticatedEmptyReplyCompensationIndexRoute
   AuthenticatedKeysIndexRoute: typeof AuthenticatedKeysIndexRoute
   AuthenticatedLuckyDrawIndexRoute: typeof AuthenticatedLuckyDrawIndexRoute
   AuthenticatedModelsIndexRoute: typeof AuthenticatedModelsIndexRoute
@@ -1480,6 +1501,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedUsageLogsAuditRoute: AuthenticatedUsageLogsAuditRoute,
   AuthenticatedChannelsIndexRoute: AuthenticatedChannelsIndexRoute,
   AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+  AuthenticatedEmptyReplyCompensationIndexRoute:
+    AuthenticatedEmptyReplyCompensationIndexRoute,
   AuthenticatedKeysIndexRoute: AuthenticatedKeysIndexRoute,
   AuthenticatedLuckyDrawIndexRoute: AuthenticatedLuckyDrawIndexRoute,
   AuthenticatedModelsIndexRoute: AuthenticatedModelsIndexRoute,

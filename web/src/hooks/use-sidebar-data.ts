@@ -30,6 +30,7 @@ import {
   MessageSquare,
   PlugZap,
   Radio,
+  RotateCcw,
   ServerCog,
   Settings,
   ShieldCheck,
@@ -117,6 +118,11 @@ export function useSidebarData(badges: SidebarBadges = {}): SidebarData {
             title: t('Wallet'),
             url: '/wallet',
             icon: Wallet,
+          },
+          {
+            title: t('Empty-Reply Compensation'),
+            url: '/empty-reply-compensation',
+            icon: RotateCcw,
           },
           {
             title: t('Spring Lucky Draw'),

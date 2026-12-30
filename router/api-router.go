@@ -148,6 +148,10 @@ func SetApiRouter(router *gin.Engine) {
 				selfRoute.POST("/checkin", middleware.TurnstileCheck(), controller.DoCheckin)
 				selfRoute.POST("/checkin/makeup", middleware.CriticalRateLimit(), middleware.UserCriticalRateLimit("checkin-makeup"), middleware.DisableCache(), controller.DoMakeupCheckin)
 
+				// Self-service empty-reply quota compensation routes
+				selfRoute.GET("/empty-reply/status", controller.GetUserEmptyReplyStatus)
+				selfRoute.POST("/empty-reply/compensate", middleware.CriticalRateLimit(), middleware.UserCriticalRateLimit("empty-reply-compensate"), middleware.DisableCache(), controller.CompensateUserEmptyReplies)
+
 				// Custom OAuth bindings
 				selfRoute.GET("/oauth/bindings", controller.GetUserOAuthBindings)
 				selfRoute.DELETE("/oauth/bindings/:provider_id", controller.UnbindCustomOAuth)
@@ -342,6 +346,8 @@ func SetApiRouter(router *gin.Engine) {
 		logRoute.GET("/export", middleware.AdminAuth(), controller.ExportAllLogs)
 		logRoute.GET("/self/export", middleware.UserAuth(), controller.ExportUserLogs)
 		logRoute.GET("/self/search", middleware.UserAuth(), middleware.SearchRateLimit(), controller.SearchUserLogs)
+		logRoute.GET("/compensate-empty/preview", middleware.AdminAuth(), controller.PreviewEmptyReplyCompensation)
+		logRoute.POST("/compensate-empty", middleware.AdminAuth(), controller.CompensateEmptyReplies)
 
 		systemTaskRoute := apiRouter.Group("/system-task")
 		systemTaskRoute.Use(middleware.RootAuth())

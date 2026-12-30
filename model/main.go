@@ -366,6 +366,7 @@ func migrateDB() error {
 		&Checkin{},
 		&CheckinAccount{},
 		&DailyCallRebate{},
+		&EmptyReplyRefund{},
 		&SubscriptionOrder{},
 		&UserSubscription{},
 		&SubscriptionPreConsumeRecord{},
